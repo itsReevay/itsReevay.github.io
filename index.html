@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rayan Alshehri | Computer Science and Cybersecurity</title>
+<meta name="description" content="Portfolio of Rayan Alshehri, Computer Science student at King Abdulaziz University applying machine learning to security.">
+<meta name="author" content="Rayan Alshehri">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rayan Alshehri | Computer Science and Cybersecurity">
+<meta property="og:description" content="Computer Science student at King Abdulaziz University applying machine learning to security.">
+<meta name="theme-color" content="#F2F4F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314202B'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23F0A54A'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F2F4F6; --surface:#FFFFFF; --ink:#14202B; --muted:#56636F; --line:#D7DDE3;
+  --accent:#A9581A; --accent-soft:#FBEBDC; --ok:#2C7563; --ok-soft:#E1F1EC;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0D141B; --surface:#141E27; --ink:#E3E9EF; --muted:#90A0AD; --line:#243341;
+    --accent:#F0A54A; --accent-soft:#2B1F12; --ok:#62C8A8; --ok-soft:#10261F; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom:env(safe-area-inset-bottom, 0px)}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* header */
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top, 0px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;flex-wrap:wrap}
+.mark{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.02em;text-decoration:none}
+.mark b{color:var(--accent);font-weight:500}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font-family:var(--mono);font-size:12.5px;text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px}
+nav a:hover{color:var(--ink);background:var(--surface)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-block:56px 48px}
+.hero > *{min-width:0}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--ok);
+  background:var(--ok-soft);padding:4px 10px;border-radius:999px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:block}
+h1{font-family:var(--display);font-stretch:118%;font-weight:760;font-size:clamp(40px,7vw,72px);line-height:.98;
+  letter-spacing:-.01em;margin:18px 0 14px;text-wrap:balance}
+.role{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:34ch;margin:0 0 26px}
+.role strong{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:14px 12px 12px 0}
+.stat + .stat{padding-left:14px;border-left:1px solid var(--line)}
+.stat .v{font-family:var(--display);font-stretch:110%;font-weight:700;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .k{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+
+/* auth log panel */
+.log{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative}
+.log-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--muted)}
+.log-h span:last-child{color:var(--ok)}
+.log-body{font-family:var(--mono);font-size:12px;line-height:1.75;padding:10px 0;overflow-x:auto;position:relative}
+.row{display:grid;grid-template-columns:62px 92px 1fr auto;gap:10px;padding:0 14px;white-space:nowrap}
+.row .t{color:var(--muted)} .row .u{color:var(--ink)} .row .d{color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.row .r{color:var(--ok)}
+.row.flag{background:var(--accent-soft)}
+.row.flag .r,.row.flag .u{color:var(--accent);font-weight:500}
+.flag-note{margin:6px 14px 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);
+  font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--ink);white-space:normal}
+.scan{position:absolute;left:0;right:0;height:22px;top:10px;background:linear-gradient(180deg,transparent,var(--ok-soft),transparent);
+  opacity:.9;pointer-events:none;animation:scan 6s ease-in-out infinite}
+@keyframes scan{0%{transform:translateY(0)}55%{transform:translateY(150px)}100%{transform:translateY(0)}}
+.cap{font-size:12.5px;color:var(--muted);padding:0 14px 12px;font-family:var(--body)}
+
+/* sections */
+section{padding-block:44px;border-top:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+h2{font-family:var(--display);font-stretch:112%;font-weight:720;font-size:clamp(24px,3.4vw,32px);margin:0;letter-spacing:-.005em}
+.sh .tag{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.lead em{font-style:normal;color:var(--accent);font-weight:600}
+
+/* timeline entries */
+.entries{display:grid;gap:26px}
+.entry{display:grid;grid-template-columns:170px 1fr;gap:24px}
+.entry > *{min-width:0}
+.when{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:4px;font-variant-numeric:tabular-nums}
+.when b{display:block;color:var(--ink);font-weight:500}
+.entry h3{font-family:var(--body);font-size:18px;font-weight:600;margin:0}
+.org{color:var(--muted);margin:2px 0 10px}
+.entry ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.entry li::marker{color:var(--accent)}
+
+/* projects */
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:10px;margin-bottom:18px}
+.feature .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.feature h3{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:21px;margin:0}
+.pill{font-family:var(--mono);font-size:12px;color:var(--ok);background:var(--ok-soft);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.feature p{margin:0;max-width:68ch;color:var(--muted)}
+.minor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.minor div{border-top:2px solid var(--line);padding-top:12px}
+.minor h4{margin:0 0 4px;font-size:16px;font-weight:600}
+.minor .stack{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:6px}
+.minor p{margin:0;font-size:14.5px;color:var(--muted)}
+
+/* certifications */
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.cert{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cert > *{min-width:0}
+.cert .n{font-weight:600}
+.cert .i{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.cert .d{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.cert.top .n{color:var(--accent)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.skills h3{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:grid;gap:8px;min-width:0}
+.card .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.card .val{font-size:17px;font-weight:600;overflow-wrap:anywhere;user-select:all}
+.card .acts{display:flex;gap:10px;flex-wrap:wrap}
+button,.btn{font:500 14px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;
+  padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.btn:hover{border-color:var(--accent);color:var(--accent)}
+footer{border-top:1px solid var(--line);padding-block:22px 34px;font-family:var(--mono);font-size:12px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:30px;padding-block:36px 34px}
+  .entry{grid-template-columns:1fr;gap:6px}
+  .minor,.certs,.skills,.contact{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){padding-left:0;border-left:none}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  nav{display:none}
+}
+@media (prefers-reduced-motion: reduce){ .scan{animation:none;display:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top">rayan<b>@</b>alshehri</a>
+    <nav aria-label="Sections">
+      <a href="#profile">Profile</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <span class="status"><i></i>Open to master's programs and opportunities</span>
+      <h1>Rayan Alshehri</h1>
+      <p class="role">Final year <strong>Computer Science</strong> student at King Abdulaziz University, applying <strong>machine learning to security</strong>.</p>
+      <div class="stats">
+        <div class="stat"><div class="v">4.53</div><div class="k">GPA / 5.00</div></div>
+        <div class="stat"><div class="v">200h</div><div class="k">hospital IT training</div></div>
+        <div class="stat"><div class="v">eJPT</div><div class="k">certified, Oct 2026</div></div>
+        <div class="stat"><div class="v">500K+</div><div class="k">platform customers</div></div>
+      </div>
+    </div>
+
+    <figure class="log" aria-label="Illustrative authentication log">
+      <div class="log-h"><span>auth.log · sample</span><span>● monitoring</span></div>
+      <div class="log-body">
+        <div class="scan" aria-hidden="true"></div>
+        <div class="row"><span class="t">08:41:07</span><span class="u">u.salem</span><span class="d">WS-114 → FS-02 kerberos</span><span class="r">OK</span></div>
+        <div class="row"><span class="t">08:41:22</span><span class="u">n.harbi</span><span class="d">WS-087 → MAIL-01 ntlm</span><span class="r">OK</span></div>
+        <div class="row"><span class="t">08:42:03</span><span class="u">a.qahtani</span><span class="d">WS-031 → HR-DB kerberos</span><span class="r">OK</span></div>
+        <div class="row"><span class="t">08:42:19</span><span class="u">u.salem</span><span class="d">WS-114 → PRN-03 kerberos</span><span class="r">OK</span></div>
+        <div class="row flag"><span class="t">03:14:56</span><span class="u">m.otaibi</span><span class="d">VPN-7 → FIN-SRV ntlm</span><span class="r">0.97</span></div>
+        <div class="row"><span class="t">08:43:40</span><span class="u">n.harbi</span><span class="d">WS-087 → FS-02 kerberos</span><span class="r">OK</span></div>
+        <div class="flag-note">flagged: first login from VPN-7, outside usual hours, 3 new destination hosts in 10 min</div>
+      </div>
+      <figcaption class="cap">Made-up sample of the login records my graduation project learns from. The highlighted row is the kind of account takeover it is built to catch.</figcaption>
+    </figure>
+  </div>
+
+  <section id="profile">
+    <div class="sh"><h2>Profile</h2><span class="tag">Jeddah, Saudi Arabia</span></div>
+    <p class="lead">I am a final year Computer Science student in an ABET accredited program, graduating in June 2027 and aiming for a master's degree in Computer Science. My graduation project applies <em>machine learning to authentication logs</em> to detect account takeover and insider threats. Alongside my studies I worked in technical support for an eSIM platform with more than 500,000 customers, and I trained in the IT department of a government hospital.</p>
+  </section>
+
+  <section id="education">
+    <div class="sh"><h2>Education</h2></div>
+    <div class="entries">
+      <div class="entry">
+        <div class="when"><b>Aug 2022 to Jun 2027</b>expected</div>
+        <div>
+          <h3>Bachelor of Science in Computer Science</h3>
+          <p class="org">King Abdulaziz University, Jeddah · ABET accredited · taught in English</p>
+          <ul>
+            <li>Cumulative GPA 4.53 / 5.00 (Excellent)</li>
+            <li>Certificate of Academic Excellence, 2022/2023 and 2023/2024</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sh"><h2>Experience</h2></div>
+    <div class="entries">
+      <div class="entry">
+        <div class="when"><b>Jan 2026 to Nov 2026</b>Saudi Arabia</div>
+        <div>
+          <h3>Technical Support Specialist</h3>
+          <p class="org">Burj eSIM</p>
+          <ul>
+            <li>Handled about 120 support conversations a day (2,500+ a month) for a platform with 500,000+ customers.</li>
+            <li>Troubleshot eSIM provisioning and activation failures, and escalated carrier side network faults to providers.</li>
+            <li>Reported app bugs to the development team and tested new releases before they went live.</li>
+            <li>Proposed product and workflow improvements, several of which were adopted.</li>
+            <li>Built the team's support knowledge base and coordinated the 24/7 shift rotation.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when"><b>Jun 2026 to Aug 2026</b>200 hours</div>
+        <div>
+          <h3>IT Trainee, Cooperative Training</h3>
+          <p class="org">Government General Hospital, IT Department</p>
+          <ul>
+            <li>Helped complete and laser test a fiber optic link between two hospital sites, and worked on switch port security.</li>
+            <li>Traced a blood lab barcode printing failure to a network fault and restored service.</li>
+            <li>Handled helpdesk tickets: Active Directory resets, IP conflicts, printers, software installs and user permissions.</li>
+            <li>Proposed an Excel IT documentation toolkit (port map, ticket log, permission matrix) to the department.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when"><b>Dec 2021 to Jan 2022</b>30 hours</div>
+        <div>
+          <h3>Volunteer</h3>
+          <p class="org">Namaa Youth Club, Al-Namas Civil Development Association</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sh"><h2>Projects</h2></div>
+    <div class="feature">
+      <div class="top"><h3>ML detection of account takeover and insider threats</h3><span class="pill">in progress</span></div>
+      <p>Year long graduation project in a team of two. We apply machine learning to authentication and access logs to spot logins that are valid on paper but out of character for the user, such as a stolen password used from a new machine at an odd hour.</p>
+    </div>
+    <div class="minor">
+      <div><h4>Movie recommender</h4><div class="stack">Python · scikit-learn</div><p>Collaborative filtering recommender using K-nearest neighbours.</p></div>
+      <div><h4>TCP/IP packet demultiplexer</h4><div class="stack">Python · Scapy</div><p>Layer by layer packet parsing and protocol dispatch.</p></div>
+      <div><h4>Expression evaluator</h4><div class="stack">Java · JavaCC</div><p>A grammar that tokenizes, parses and evaluates arithmetic expressions.</p></div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="sh"><h2>Certifications</h2><span class="tag">6 credentials</span></div>
+    <div class="certs">
+      <div class="cert top"><span class="n">eJPT: Junior Penetration Tester<span class="i">INE Security</span></span><span class="d">Oct 2026</span></div>
+      <div class="cert"><span class="n">Introductory Cybersecurity Training (40 h)<span class="i">KAUST Academy and NCA</span></span><span class="d">Feb 2025</span></div>
+      <div class="cert"><span class="n">Network and Communications Security<span class="i">ISC2</span></span><span class="d">Jan 2025</span></div>
+      <div class="cert"><span class="n">Access Control Concepts<span class="i">ISC2</span></span><span class="d">Jan 2025</span></div>
+      <div class="cert"><span class="n">Introduction to Cybersecurity Essentials (Honors)<span class="i">IBM</span></span><span class="d">Jan 2025</span></div>
+      <div class="cert"><span class="n">Summer Enrichment Program (60 h)<span class="i">Saudi Aramco</span></span><span class="d">Aug 2021</span></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sh"><h2>Skills</h2></div>
+    <div class="skills">
+      <div><h3>Programming</h3><div class="chips"><span>Python</span><span>Pandas</span><span>scikit-learn</span><span>C++</span><span>Java</span><span>JavaScript</span><span>SQL</span><span>MIPS Assembly</span><span>Excel automation</span></div></div>
+      <div><h3>Networking and systems</h3><div class="chips"><span>TCP/IP</span><span>Switch port security</span><span>Fiber link testing</span><span>Active Directory</span><span>Windows</span><span>Linux</span></div></div>
+      <div><h3>Security</h3><div class="chips"><span>Penetration testing</span><span>Network security</span><span>Access control</span><span>Vulnerability assessment</span></div></div>
+      <div><h3>Languages</h3><div class="chips"><span>Arabic (native)</span><span>English (professional)</span></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sh"><h2>Contact</h2></div>
+    <div class="contact">
+      <div class="card">
+        <span class="k">email</span>
+        <span class="val" id="email">RayanStriker@gmail.com</span>
+        <div class="acts"><button type="button" id="copyEmail">Copy email</button><a class="btn" href="mailto:RayanStriker@gmail.com">Open mail app</a></div>
+      </div>
+      <div class="card">
+        <span class="k">linkedin</span>
+        <span class="val">linkedin.com/in/rayan-alshehri-cs</span>
+        <div class="acts"><a class="btn" href="https://www.linkedin.com/in/rayan-alshehri-cs/" target="_blank" rel="noopener">Open LinkedIn</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Rayan Alshehri</span><span>Jeddah, Saudi Arabia</span></footer>
+</main>
+
+<script>
+(function(){
+  var btn = document.getElementById('copyEmail');
+  var addr = 'RayanStriker@gmail.com';
+  function selectText(){
+    var el = document.getElementById('email');
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  btn.addEventListener('click', function(){
+    var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy email'; }, 1800); };
+    try {
+      navigator.clipboard.writeText(addr).then(done, function(){ selectText(); btn.textContent = 'Press Ctrl+C'; });
+    } catch(e){ selectText(); btn.textContent = 'Press Ctrl+C'; }
+  });
+})();
+</script>
+</body>
+</html>
