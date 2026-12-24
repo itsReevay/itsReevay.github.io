@@ -91,7 +91,7 @@ ul,ol{padding:0;list-style:none}
 }
 .name span{display:block}
 .name span + span{padding-left:.42em}
-.lead{font-size:clamp(23px, 2.5vw, 30px); line-height:1.25; font-weight:460; letter-spacing:-.008em; max-width:21ch; margin-bottom:18px}
+.lead{font-size:clamp(23px, 2.5vw, 30px); line-height:1.25; font-weight:460; letter-spacing:-.008em; max-width:23ch; margin-bottom:18px}
 .hero-meta{color:var(--muted); max-width:42ch; margin-bottom:30px}
 .cta{display:flex; gap:12px; flex-wrap:wrap}
 
@@ -250,11 +250,29 @@ h2{font-weight:700; font-stretch:84%; font-size:clamp(34px, 4.6vw, 58px); line-h
 .plist li{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.8fr); gap:20px; align-items:baseline; padding:20px 0; border-bottom:1px solid var(--rule)}
 .plist h3{font-size:19px; font-weight:650}
 .plist p{color:var(--muted)}
-.plist span{font-size:15px; color:var(--base); font-weight:500; text-align:right}
+.plist span{font-size:15px; color:var(--muted); text-align:right}
+.plist span a{display:block; width:fit-content; margin:6px 0 0 auto; color:var(--base); font-weight:600; text-underline-offset:3px}
+
+/* MAWHIBA */
+.maw{padding-block:clamp(64px, 9vw, 120px); background:var(--surface); border-block:1px solid var(--rule); margin-top:clamp(32px, 5vw, 64px)}
+.maw-grid{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(32px, 6vw, 88px); align-items:center}
+.maw-more{display:grid; gap:14px; margin-top:28px; padding-top:22px; border-top:1px solid var(--rule)}
+.maw-more li{display:grid; grid-template-columns:124px minmax(0,1fr); gap:16px; align-items:baseline}
+.maw-more strong{font-weight:720; font-stretch:82%; font-size:23px; line-height:1.1}
+.maw-more span{color:var(--muted)}
+.scores{display:grid; gap:14px}
+.score{background:var(--paper); border-radius:16px; padding:clamp(20px, 2.6vw, 28px)}
+.score-when{font-size:15px; color:var(--muted); margin-bottom:8px}
+.score-num{font-size:18px; color:var(--muted)}
+.score-num strong{font-weight:780; font-stretch:78%; font-size:64px; line-height:.95; letter-spacing:-.02em; color:var(--ink)}
+.score-bar{position:relative; height:10px; border-radius:5px; background:var(--rule); margin:16px 0 12px}
+.score-bar span{position:absolute; inset:0 auto 0 0; width:var(--w); border-radius:5px; background:var(--base)}
+.score-bar i{position:absolute; left:var(--cut); top:-6px; bottom:-6px; width:2.5px; background:var(--ink)}
+.score-cap{font-size:15px; color:var(--ink); font-weight:500}
 
 /* SKILLS */
 .skills{padding-block:clamp(40px, 6vw, 80px)}
-.sk-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:clamp(24px, 3vw, 40px)}
+.sk-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(24px, 3vw, 40px)}
 .sk-grid h3{font-size:17px; font-weight:650; padding-bottom:10px; margin-bottom:12px; border-bottom:1.5px solid var(--ink)}
 .sk-grid ul{display:grid; gap:8px}
 .sk-grid li{font-size:16px}
@@ -274,7 +292,6 @@ h2{font-weight:700; font-stretch:84%; font-size:clamp(34px, 4.6vw, 58px); line-h
 .certs li span{color:var(--muted); font-size:15.5px}
 .certs strong{color:var(--ink); font-size:16.5px}
 .certs time{font-size:15px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
-.certs li:first-child strong{color:var(--alert)}
 
 /* CONTACT */
 .contact{background:var(--night); color:#fff; padding-block:clamp(80px, 12vw, 150px)}
@@ -316,14 +333,16 @@ h2{font-weight:700; font-stretch:84%; font-size:clamp(34px, 4.6vw, 58px); line-h
 
   .timeline > li{grid-template-columns:1fr; gap:4px}
   .plist li{grid-template-columns:1fr; gap:4px}
-  .plist span{text-align:left}
+  .plist span{text-align:left; margin-top:4px}
+  .plist span a{margin-left:0; padding:4px 0}
+  .maw-grid{grid-template-columns:1fr}
   .sk-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
   .edu-grid{grid-template-columns:1fr}
 }
 @media (max-width: 560px){
   body{font-size:16.5px}
   .nav a{padding:6px 7px; font-size:14px}
-  .nav a[data-nav="skills"]{display:none}
+  .nav a[data-nav="rasd"],.nav a[data-nav="experience"]{display:none}
   .brand{font-size:17px}
   .lr{grid-template-columns:62px 80px minmax(0,1fr) 34px; gap:8px; padding:9px 14px}
   .log-rows{font-size:12px}

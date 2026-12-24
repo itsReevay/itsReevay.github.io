@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rayan Alshehri | Applied machine learning for security</title>
-<meta name="description" content="Rayan Alshehri, final-year Computer Science student at King Abdulaziz University. Builds machine learning that flags unusual logins and explains why.">
+<title>Rayan Alshehri | AI engineering and automation</title>
+<meta name="description" content="Rayan Alshehri, final-year Computer Science student at King Abdulaziz University. Builds machine learning systems and AI agents that learn from data and take repetitive work off people's hands.">
 <meta name="author" content="Rayan Alshehri">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rayan Alshehri | Applied machine learning for security">
-<meta property="og:description" content="Final-year Computer Science student. Builds machine learning that flags unusual logins and explains why.">
+<meta property="og:title" content="Rayan Alshehri | AI engineering and automation">
+<meta property="og:description" content="Final-year Computer Science student. Builds machine learning systems and AI agents.">
 <meta property="og:url" content="https://itsreevay.github.io/">
 <meta name="theme-color" content="#EEF1F0">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 </head>
 <body>
 
@@ -23,9 +23,10 @@
   <div class="topbar-in">
     <a class="brand" href="#top">Rayan Alshehri</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#rasd" data-nav="rasd">Project</a>
+      <a href="#rasd" data-nav="rasd">Rasd</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#mawhiba" data-nav="mawhiba">Mawhiba</a>
       <a href="#experience" data-nav="experience">Experience</a>
-      <a href="#skills" data-nav="skills">Skills</a>
       <a href="#contact" data-nav="contact">Contact</a>
     </nav>
   </div>
@@ -39,10 +40,10 @@
     <div class="hero-in">
       <div class="hero-text">
         <h1 class="name" id="name"><span>Rayan</span> <span>Alshehri</span></h1>
-        <p class="lead">I build machine learning that notices when something doesn't fit, and explains why.</p>
-        <p class="hero-meta">Final-year Computer Science student at King Abdulaziz University in Jeddah, graduating June 2027. Open to machine learning internships.</p>
+        <p class="lead">I build AI systems that learn from data and take repetitive work off people's hands.</p>
+        <p class="hero-meta">Final-year Computer Science student at King Abdulaziz University in Jeddah, graduating June 2027 and working toward a career as an AI engineer.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="#rasd">See the project</a>
+          <a class="btn btn-primary" href="#rasd">See my graduation project</a>
           <a class="btn" href="mailto:RayanStriker@gmail.com">Email me</a>
         </div>
       </div>
@@ -85,7 +86,7 @@
         <h2 id="rasd-h">Rasd finds account takeover hiding in valid logins.</h2>
         <p class="sec-sub">My year-long graduation project. A stolen password still produces a login that looks legitimate. Rasd learns how each person normally signs in, compares them with their team, and flags sessions that are out of character, with a reason a human can check.</p>
         <dl class="facts">
-          <div><dt>My part</dt><dd>I lead data, detection and evaluation. My partner leads the dashboard and testing.</dd></div>
+          <div><dt>Skills gained</dt><dd>Anomaly detection, feature engineering, explainable AI, model evaluation</dd></div>
           <div><dt>Status</dt><dd>In progress, 2026 to 2027</dd></div>
           <div><dt>Built with</dt><dd>Python, scikit-learn, SQLite, Windows event logs</dd></div>
         </dl>
@@ -235,57 +236,90 @@
     </div>
   </section>
 
+  <!-- PROJECTS -->
+  <section class="proj" id="projects" aria-labelledby="proj-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="proj-h">More projects</h2>
+      </div>
+      <ul class="plist">
+        <li>
+          <h3>AI Study Agents</h3>
+          <p>AI agents that summarize course material, and dashboards that turn it into explanations and quizzes. I shared them with classmates, who found them helpful for studying.</p>
+          <span>AI agents, automation</span>
+        </li>
+        <li>
+          <h3>Movie Recommendation System</h3>
+          <p>Item-based collaborative filtering on 100,000 ratings. Its error on unseen ratings (RMSE 0.911) is 19% lower than the average-rating baseline. Team project for an Artificial Intelligence course.</p>
+          <span>Python, scikit-learn, KNN <a href="https://github.com/itsReevay/movie-recommendation-system" target="_blank" rel="noopener">Code on GitHub</a></span>
+        </li>
+        <li>
+          <h3>Mstaml UX Redesign</h3>
+          <p>Redesign study of a Saudi second-hand marketplace. I wrote its two personas and six usage scenarios. Team project for a Human-Computer Interaction course.</p>
+          <span>UX, personas, scenarios <a href="https://github.com/itsReevay/mstaml-ux-redesign" target="_blank" rel="noopener">Case study on GitHub</a></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MAWHIBA -->
+  <section class="maw" id="mawhiba" aria-labelledby="maw-h">
+    <div class="wrap maw-grid">
+      <div class="maw-text">
+        <h2 id="maw-h">Selected twice as a gifted student.</h2>
+        <p class="sec-sub">Mawhiba is Saudi Arabia's national program for gifted students. I passed its giftedness test in grade 6 and again in grade 9, and studied at Alfaisaliah School for Gifted in Jeddah from 2016 to 2022.</p>
+        <ul class="maw-more">
+          <li><strong>98.78%</strong><span>high school grade</span></li>
+          <li><strong>2nd round</strong><span>Kangaroo Math Competition 2018, the only student in my class to reach it</span></li>
+        </ul>
+      </div>
+      <div class="scores">
+        <div class="score">
+          <p class="score-when">Grade 6, 2016</p>
+          <p class="score-num"><strong>720</strong> / 880</p>
+          <div class="score-bar" style="--w:81.8%; --cut:75.6%" aria-hidden="true"><span></span><i></i></div>
+          <p class="score-cap">Above 665, the cut-off for the top 5%</p>
+        </div>
+        <div class="score">
+          <p class="score-when">Grade 9, 2019</p>
+          <p class="score-num"><strong>700</strong> / 880</p>
+          <div class="score-bar" style="--w:79.5%" aria-hidden="true"><span></span></div>
+          <p class="score-cap">Entered the gifted high school</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- EXPERIENCE -->
   <section class="exp" id="experience" aria-labelledby="exp-h">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="exp-h">Experience</h2>
-        <p class="sec-sub">Real users and real networks: support for an eSIM platform with more than 500,000 customers, and training in a hospital IT department.</p>
       </div>
       <ol class="timeline">
-        <li>
-          <div class="tl-when">Jan 2026 to Nov 2026</div>
-          <div class="tl-body">
-            <h3>Technical Support Specialist, Burj eSIM</h3>
-            <p class="tl-key">About 120 conversations a day, more than 2,500 a month.</p>
-            <ul>
-              <li>Turned user reports into clear bug reports for the developers, and tested new releases before they went live.</li>
-              <li>Troubleshot eSIM provisioning and activation failures, and escalated carrier side network faults to providers.</li>
-              <li>Proposed product and workflow improvements, several of which were adopted.</li>
-              <li>Built the team's knowledge base and quick reply library, and coordinated the 24/7 shift rotation.</li>
-            </ul>
-          </div>
-        </li>
         <li>
           <div class="tl-when">Jun 2026 to Aug 2026</div>
           <div class="tl-body">
             <h3>IT Trainee, Government General Hospital</h3>
             <p class="tl-key">200 hours of cooperative training in the IT department.</p>
             <ul>
-              <li>Helped complete and laser test a fiber optic link between two hospital sites, and worked on switch port security.</li>
               <li>Traced a blood lab barcode printing failure to a network fault and restored service.</li>
-              <li>Handled helpdesk tickets: Active Directory resets, IP conflicts, printers, software installs and permissions.</li>
-              <li>Proposed an Excel documentation toolkit to the department: port map, ticket log and permission matrix.</li>
+              <li>Helped complete and laser test a fiber optic link between two hospital sites.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="tl-when">Jan 2026 to Nov 2026</div>
+          <div class="tl-body">
+            <h3>Technical Support Specialist, Burj eSIM</h3>
+            <p class="tl-key">A platform with more than 500,000 customers.</p>
+            <ul>
+              <li>Reported app bugs to the development team and tested new releases before they went live.</li>
+              <li>Built the team's support knowledge base.</li>
             </ul>
           </div>
         </li>
       </ol>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="proj" aria-labelledby="proj-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="proj-h">Course projects</h2>
-      </div>
-      <ul class="plist">
-        <li><h3>Movie recommender</h3><p>Collaborative filtering with k-nearest neighbours.</p><span>Python, scikit-learn</span></li>
-        <li><h3>TCP/IP packet demultiplexer</h3><p>Parses packets layer by layer and dispatches each to its protocol handler.</p><span>Python, Scapy</span></li>
-        <li><h3>Islamic pattern animation</h3><p>Geometric pattern drawn and animated on the GPU.</p><span>WebGL, JavaScript</span></li>
-        <li><h3>Expression evaluator</h3><p>A grammar that tokenizes, parses and evaluates arithmetic expressions.</p><span>Java, JavaCC</span></li>
-        <li><h3>Mstaml app redesign</h3><p>Usability study and interface redesign of a Saudi marketplace app.</p><span>HCI, prototyping</span></li>
-      </ul>
     </div>
   </section>
 
@@ -297,20 +331,12 @@
       </div>
       <div class="sk-grid">
         <div>
-          <h3>Machine learning and data</h3>
-          <ul><li>Python</li><li>scikit-learn</li><li>pandas</li><li>Isolation Forest, LOF, k-NN</li><li>SHAP</li><li>matplotlib</li><li>SQL and SQLite</li></ul>
+          <h3>AI and machine learning</h3>
+          <ul><li>scikit-learn</li><li>pandas</li><li>Anomaly detection</li><li>Recommender systems</li><li>AI agents</li></ul>
         </div>
         <div>
-          <h3>Software</h3>
-          <ul><li>Java</li><li>C++</li><li>JavaScript and WebGL</li><li>Git</li><li>Excel automation</li></ul>
-        </div>
-        <div>
-          <h3>Systems and security</h3>
-          <ul><li>Linux and Windows</li><li>Active Directory</li><li>TCP/IP networking</li><li>Windows Event Forwarding</li><li>Penetration testing (eJPT)</li><li>MITRE ATT&amp;CK</li></ul>
-        </div>
-        <div>
-          <h3>Languages</h3>
-          <ul><li>Arabic, native</li><li>English, professional</li></ul>
+          <h3>Programming</h3>
+          <ul><li>Python</li><li>Java</li><li>C++</li><li>SQL</li></ul>
         </div>
       </div>
     </div>
@@ -330,7 +356,6 @@
           <p>Certificate of Academic Excellence, 2022/2023 and 2023/2024.</p>
         </div>
         <ul class="certs">
-          <li><span><strong>eJPT, Junior Penetration Tester</strong>INE Security</span><time>Oct 2026</time></li>
           <li><span><strong>Introductory Cybersecurity Training, 40 hours</strong>KAUST Academy and NCA</span><time>Feb 2025</time></li>
           <li><span><strong>Network and Communications Security</strong>ISC2</span><time>Jan 2025</time></li>
           <li><span><strong>Access Control Concepts</strong>ISC2</span><time>Jan 2025</time></li>
@@ -349,6 +374,7 @@
       <div class="contact-acts">
         <button type="button" class="btn" id="copy">Copy email</button>
         <a class="btn" href="https://www.linkedin.com/in/rayan-alshehri-cs/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/itsReevay" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </section>
