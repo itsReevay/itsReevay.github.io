@@ -272,7 +272,7 @@ h2{font-weight:700; font-stretch:84%; font-size:clamp(34px, 4.6vw, 58px); line-h
 
 /* SKILLS */
 .skills{padding-block:clamp(40px, 6vw, 80px)}
-.sk-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(24px, 3vw, 40px)}
+.sk-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:clamp(24px, 3vw, 40px)}
 .sk-grid h3{font-size:17px; font-weight:650; padding-bottom:10px; margin-bottom:12px; border-bottom:1.5px solid var(--ink)}
 .sk-grid ul{display:grid; gap:8px}
 .sk-grid li{font-size:16px}
