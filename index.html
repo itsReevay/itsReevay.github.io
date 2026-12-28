@@ -1,398 +1,218 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rayan Alshehri | Aspiring cloud solution architect</title>
-<meta name="description" content="Rayan Alshehri, final-year Computer Science student at King Abdulaziz University, aiming to become a cloud solution architect. Projects in machine learning, AI agents and UX.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rayan Alshehri, final-year Computer Science student at King Abdulaziz University, working toward cloud solution architecture. Mawhiba top 2%, Rasd and more projects you can try on the page.">
 <meta name="author" content="Rayan Alshehri">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rayan Alshehri | Aspiring cloud solution architect">
-<meta property="og:description" content="Final-year Computer Science student aiming to become a cloud solution architect.">
+<meta property="og:description" content="I look for the thing that breaks the pattern, then plan the fix.">
 <meta property="og:url" content="https://itsreevay.github.io/">
-<meta name="theme-color" content="#EEF1F0">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<meta property="og:image" content="https://itsreevay.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
+<a class="skip" href="#mawhiba" data-ar="تجاوز الجدار">Skip the wall</a>
 
-<a class="skip" href="#rasd">Skip to the project</a>
-
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="#top">Rayan Alshehri</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#rasd" data-nav="rasd">Rasd</a>
-      <a href="#projects" data-nav="projects">Projects</a>
-      <a href="#mawhiba" data-nav="mawhiba">Mawhiba</a>
-      <a href="#experience" data-nav="experience">Experience</a>
-      <a href="#contact" data-nav="contact">Contact</a>
-    </nav>
-  </div>
-  <div class="progress" aria-hidden="true"><span></span></div>
+<header>
+  <a class="me" href="#top" aria-label="Rayan Alshehri"><span data-ar="ريان">Rayan</span></a>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#mawhiba" data-ar="موهبة">Mawhiba</a>
+    <a href="#rasd" data-ar="رصد">Rasd</a>
+    <a href="#projects" data-ar="المشاريع">Projects</a>
+    <a href="#training" data-ar="التدريب">Training</a>
+    <a href="#certificates" data-ar="الشهادات">Certificates</a>
+    <a href="#contact" data-ar="تواصل">Contact</a>
+  </nav>
+  <button id="lang" type="button" lang="ar">عربي</button>
 </header>
 
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="name">
-    <div class="hero-in">
-      <div class="hero-text">
-        <h1 class="name" id="name"><span>Rayan</span> <span>Alshehri</span></h1>
-        <p class="lead">I like working out what a team needs, then planning the technology that solves it.</p>
-        <p class="hero-meta">Final-year Computer Science student at King Abdulaziz University in Jeddah, graduating June 2027 and aiming to become a cloud solution architect.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#rasd">See my graduation project</a>
-          <a class="btn" href="mailto:RayanStriker@gmail.com">Email me</a>
-        </div>
-      </div>
+<!-- The wall -->
+<section class="wall" id="wall" aria-label="Painted wall">
+  <div class="panel" id="panel"><div>
+    <h1 data-ar="ريان<br>الشهري">Rayan<br>Alshehri</h1>
+    <p class="lead" data-ar="أدوّر على الشي اللي يكسر النمط، وبعدها أخطط للحل.">I look for the thing that breaks the pattern, then plan the fix.</p>
+    <p data-ar="طالب علوم حاسب في سنتي الأخيرة بجامعة الملك عبدالعزيز، أتخرج في يونيو 2027، وهدفي أصير مهندس حلول سحابية.">Final-year Computer Science student at King Abdulaziz University, graduating in June 2027 and working toward cloud solution architecture.</p>
+    <p class="game" id="say" aria-live="polite" data-ar="في هذا الجدار قطعة مرسومة غلط. تقدر تلقاها؟">One tile on this wall is painted wrong. Can you find it?</p>
+    <p class="row"><button id="show" type="button" data-ar="وريني إياها">Show me</button><button id="again" type="button" hidden data-ar="جدار ثاني">Another wall</button><a href="#rasd" data-ar="شوف كيف يسويها رصد">See how Rasd does it</a></p>
+  </div></div>
+</section>
 
-      <figure class="log" aria-label="Sample login events with one flagged session">
-        <div class="log-head">
-          <span>Login events</span>
-          <span class="log-live"><i></i>scoring</span>
-        </div>
-        <div class="log-rows" role="table" aria-label="Login events">
-          <div class="lr" role="row"><span class="lr-t">03:12:08</span><span class="lr-u">svc.backup</span><span class="lr-d">BKP-01 → FS-02 <em>kerberos</em></span><span class="lr-s">0.04</span></div>
-          <div class="lr" role="row"><span class="lr-t">03:12:51</span><span class="lr-u">h.zahrani</span><span class="lr-d">WS-210 → MAIL-01 <em>kerberos</em></span><span class="lr-s">0.09</span></div>
-          <div class="lr" role="row"><span class="lr-t">03:13:30</span><span class="lr-u">svc.backup</span><span class="lr-d">BKP-01 → DB-03 <em>kerberos</em></span><span class="lr-s">0.05</span></div>
-          <div class="lr" role="row"><span class="lr-t">03:14:02</span><span class="lr-u">h.zahrani</span><span class="lr-d">WS-210 → HELPDESK <em>kerberos</em></span><span class="lr-s">0.11</span></div>
-          <div class="lr lr-flag" role="row"><span class="lr-t">03:14:56</span><span class="lr-u">m.otaibi</span><span class="lr-d">VPN-7 → FIN-SRV <em>ntlm</em></span><span class="lr-s">0.97</span></div>
-          <div class="lr" role="row"><span class="lr-t">03:15:20</span><span class="lr-u">svc.monitor</span><span class="lr-d">MON-01 → DC-01 <em>kerberos</em></span><span class="lr-s">0.03</span></div>
-          <div class="lr" role="row"><span class="lr-t">03:16:44</span><span class="lr-u">h.zahrani</span><span class="lr-d">WS-210 → FS-02 <em>kerberos</em></span><span class="lr-s">0.08</span></div>
-        </div>
-        <div class="why">
-          <p class="why-hint">Scroll to see why one login was flagged</p>
-          <div class="why-body">
-            <p class="why-title">Why m.otaibi's login was flagged</p>
-            <ul class="why-list">
-              <li style="--w:1"><span class="why-l">First login from VPN-7 for this user</span><span class="why-v">+0.41</span><b></b></li>
-              <li style="--w:.805"><span class="why-l">03:14, outside usual hours (07:30 to 16:00)</span><span class="why-v">+0.33</span><b></b></li>
-              <li style="--w:.44"><span class="why-l">3 new destination hosts in 10 minutes</span><span class="why-v">+0.18</span><b></b></li>
-              <li style="--w:.12"><span class="why-l">NTLM, while Finance uses Kerberos</span><span class="why-v">+0.05</span><b></b></li>
-            </ul>
-          </div>
-        </div>
-        <figcaption class="log-cap">Made-up data in the format my graduation project reads.</figcaption>
-      </figure>
+<!-- Mawhiba -->
+<section class="mawhiba" id="mawhiba">
+  <div class="in two">
+    <div>
+      <h2 data-ar="من أعلى 2% في المملكة">Top 2% of my grade in Saudi Arabia</h2>
+      <p class="lead" data-ar="موهبة هي البرنامج الوطني للموهوبين في السعودية. في سادس ابتدائي جبت 720 من 880 في مقياسها، والمتوسط في المملكة 500. درست ست سنوات في مدرسة للموهوبين، ورجعت اجتزت الاختبار مرة ثانية في ثالث متوسط.">Mawhiba is Saudi Arabia’s national program for gifted students. In grade 6 I scored 720 of 880 on its test, where the national average is 500. I spent six years in a school for the gifted, and passed the test again in grade 9.</p>
+      <p data-ar="هي السبب اللي خلاني أحس إني مو شخص عادي، وإني لازم أكون فوق.">It is the reason I stopped seeing myself as ordinary, and the reason I expect to be near the top.</p>
     </div>
-  </section>
-
-  <!-- RASD -->
-  <section class="rasd" id="rasd" aria-labelledby="rasd-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="rasd-h">Rasd finds account takeover hiding in valid logins.</h2>
-        <p class="sec-sub">My year-long graduation project. A stolen password still produces a login that looks legitimate. Rasd learns how each person normally signs in, compares them with their team, and flags sessions that are out of character, with a reason a human can check.</p>
-        <dl class="facts">
-          <div><dt>Skills gained</dt><dd>Anomaly detection, feature engineering, explainable AI, model evaluation</dd></div>
-          <div><dt>Status</dt><dd>In progress, 2026 to 2027</dd></div>
-          <div><dt>Built with</dt><dd>Python, scikit-learn, SQLite, Windows event logs</dd></div>
-        </dl>
-      </div>
-
-      <div class="pipe">
-        <div class="pipe-map" aria-hidden="true">
-          <p class="pipe-map-title">How Rasd works</p>
-          <ol>
-            <li data-map="0"><span>1</span>Collect</li>
-            <li data-map="1"><span>2</span>Describe</li>
-            <li data-map="2"><span>3</span>Score</li>
-            <li data-map="3"><span>4</span>Explain</li>
-            <li data-map="4"><span>5</span>Measure</li>
-            <li data-map="5"><span>6</span>Review</li>
-          </ol>
-          <p class="pipe-map-now"><span>1</span> Collect</p>
-          <div class="pipe-rail"><i></i></div>
-        </div>
-
-        <ol class="steps">
-          <!-- 1 -->
-          <li class="step" data-step="0">
-            <div class="step-text">
-              <span class="step-n">1</span>
-              <h3>Collect the logins</h3>
-              <p>Security events from a lab Windows domain are forwarded to one workstation with Windows Event Forwarding. Everything runs offline, and a synthetic company called Wisam gives a population that anyone can regenerate from the same seed.</p>
-            </div>
-            <div class="step-vis">
-              <div class="v-collect">
-                <div class="vc-src">
-                  <span>Domain controller</span>
-                  <span>Workstation</span>
-                  <span>Workstation</span>
-                </div>
-                <div class="vc-arrow"><span>security events</span></div>
-                <div class="vc-dst"><strong>Rasd</strong><span>one offline workstation</span></div>
-              </div>
-            </div>
-          </li>
-          <!-- 2 -->
-          <li class="step" data-step="1">
-            <div class="step-text">
-              <span class="step-n">2</span>
-              <h3>Describe each session</h3>
-              <p>Every login session becomes a row of features in four families. Kerberos gets its own family because attacks like Kerberoasting only show up in ticket requests.</p>
-            </div>
-            <div class="step-vis">
-              <div class="v-feat">
-                <div><h4>Personal history</h4><p>usual hours, usual devices</p></div>
-                <div><h4>Team comparison</h4><p>what peers in the same department do</p></div>
-                <div><h4>Login structure</h4><p>new hosts, distinct destinations</p></div>
-                <div><h4>Kerberos</h4><p>services requested, RC4 encryption</p></div>
-              </div>
-            </div>
-          </li>
-          <!-- 3 -->
-          <li class="step" data-step="2">
-            <div class="step-text">
-              <span class="step-n">3</span>
-              <h3>Score what is unusual</h3>
-              <p>Malicious logins are rare and rarely labelled, so this is anomaly detection, not classification. Isolation Forest and Local Outlier Factor score each session, and simple rules stay in as a baseline the models must beat.</p>
-            </div>
-            <div class="step-vis">
-              <figure class="v-scatter">
-                <svg viewBox="0 0 320 220" role="img" aria-label="Normal sessions cluster together while one session sits far away and is isolated quickly">
-                  <g class="sc-cuts">
-                    <line x1="226" y1="0" x2="226" y2="220"/>
-                    <line x1="226" y1="74" x2="320" y2="74"/>
-                    <line x1="268" y1="0" x2="268" y2="74"/>
-                  </g>
-                  <g class="sc-pts"></g>
-                  <circle class="sc-out-ring" cx="286" cy="38" r="15"/>
-                  <circle class="sc-out" cx="286" cy="38" r="6"/>
-                </svg>
-                <figcaption>Normal sessions sit together. The odd one is separated in three cuts, and fewer cuts means a higher score.</figcaption>
-              </figure>
-            </div>
-          </li>
-          <!-- 4 -->
-          <li class="step" data-step="3">
-            <div class="step-text">
-              <span class="step-n">4</span>
-              <h3>Explain every alert</h3>
-              <p>An analyst should never get a bare number. Each alert comes with a sentence, its top features, the user's normal profile and the raw events. The contributions come from the scoring itself, with SHAP as a cross-check.</p>
-              <p class="step-try">Try it: switch signals on and off and watch the score and the reasons change.</p>
-            </div>
-            <div class="step-vis">
-              <div class="toy" data-toy>
-                <div class="toy-switches" role="group" aria-label="Signals in this login">
-                  <button type="button" aria-pressed="true" data-w="0.41" data-l="New device for this user">New device</button>
-                  <button type="button" aria-pressed="true" data-w="0.33" data-l="Outside usual hours">Odd hour</button>
-                  <button type="button" aria-pressed="false" data-w="0.18" data-l="Several new destinations">New destinations</button>
-                  <button type="button" aria-pressed="false" data-w="0.14" data-l="Rare Kerberos ticket request">Rare ticket</button>
-                  <button type="button" aria-pressed="false" data-w="0.05" data-l="Unlike the rest of the team">Unlike team</button>
-                </div>
-                <div class="toy-out" aria-live="polite">
-                  <div class="toy-score">
-                    <span class="toy-num">0.76</span>
-                    <span class="toy-verdict">Flag for review</span>
-                  </div>
-                  <div class="toy-meter"><span></span><i style="left:60%"></i></div>
-                  <ul class="toy-reasons"></ul>
-                </div>
-                <p class="toy-note">A toy with made-up weights, to show how an explanation reads.</p>
-              </div>
-            </div>
-          </li>
-          <!-- 5 -->
-          <li class="step" data-step="4">
-            <div class="step-text">
-              <span class="step-n">5</span>
-              <h3>Measure honestly</h3>
-              <p>One overall accuracy number hides the attacks a model misses. Results are reported for each technique separately, against the rule baseline, with ablation to show which feature family carries the weight.</p>
-            </div>
-            <div class="step-vis">
-              <ul class="v-measure">
-                <li><strong>6</strong><span>attack techniques in one session model, each with its own result</span></li>
-                <li><strong>vs</strong><span>every model compared with the rule baseline, not with nothing</span></li>
-                <li><strong>−1</strong><span>ablation: remove one feature family and measure what breaks</span></li>
-                <li><strong>ATT&amp;CK</strong><span>every detection mapped to a MITRE ATT&amp;CK technique</span></li>
-              </ul>
-            </div>
-          </li>
-          <!-- 6 -->
-          <li class="step" data-step="5">
-            <div class="step-text">
-              <span class="step-n">6</span>
-              <h3>Review in a dashboard</h3>
-              <p>Analysts triage alerts, group related ones into campaigns and suppress known benign triggers with rules that are reviewed and expire. Verdicts and an audit trail live in a SQLite database.</p>
-            </div>
-            <div class="step-vis">
-              <div class="v-dash" aria-label="Simplified view of the analyst dashboard">
-                <div class="vd-tabs"><span class="on">Alerts</span><span>Campaigns</span><span>Suppression</span></div>
-                <ul class="vd-list">
-                  <li class="hot"><span>m.otaibi</span><span>new VPN host at 03:14</span><em>New</em></li>
-                  <li><span>svc.sql</span><span>rare service ticket</span><em class="ok">Benign</em></li>
-                  <li><span>r.ghamdi</span><span>3 new hosts in 10 min</span><em class="conf">Confirmed</em></li>
-                </ul>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <p class="next">Next for Rasd: a sequence autoencoder, testing on an external public dataset, and a larger simulated company.</p>
+    <figure><svg id="towers" viewBox="0 0 640 540" role="img" aria-label="Two painted towers as tall as my scores: 720 of 880 in 2016, above the 705 line for the top 2% and the national average of 500, and 700 of 880 in 2019"></svg></figure>
+  </div>
+  <ol class="in stairs">
+    <li><b>2016</b><h3 data-ar="الاختبار الأول">First test</h3><p data-ar="سادس ابتدائي، 720 من 880. أعلى 2% من كل طلاب صفي في المملكة.">Grade 6, 720 of 880. Top 2% of all students in my grade nationwide.</p></li>
+    <li><b>2016</b><h3 data-ar="مدرسة للموهوبين">A school for the gifted</h3><p data-ar="بدأت المتوسط في مدارس الفيصلية للموهوبين بجدة.">Started middle school at Alfaisaliah School for Gifted in Jeddah.</p></li>
+    <li><b>2018</b><h3 data-ar="كانجارو للرياضيات">Kangaroo math</h3><p data-ar="وصلت الدور الثاني في المسابقة، والوحيد من فصلي.">Reached the second round of the competition, the only one from my class.</p></li>
+    <li><b>2019</b><h3 data-ar="الاختبار الثاني">Second test</h3><p data-ar="ثالث متوسط، 700 من 880، ودخلت ثانوية الموهوبين.">Grade 9, 700 of 880, and a place in the gifted high school.</p></li>
+    <li><b>2022</b><h3 data-ar="98.78% في الثانوية">98.78% in high school</h3><p data-ar="تخرجت بعد ست سنوات في نفس المدرسة.">Graduated after six years in the same school.</p></li>
+  </ol>
+  <div class="in"><div class="puzzle">
+    <div>
+      <h3 class="big" data-ar="جرّب طريقة التفكير">Try the way of thinking</h3>
+      <p data-ar="كل مربع يمشي على قاعدة. لقّها واختر القطعة الناقصة. الألغاز مصممة لهذه الصفحة، وليست من أسئلة موهبة.">Each square follows a rule. Find it and pick the missing tile. These puzzles were made for this page. They are not Mawhiba questions.</p>
+      <p class="say" id="psay" aria-live="polite"></p>
+      <p class="row"><button id="pnext" type="button" hidden></button></p>
     </div>
-  </section>
+    <div class="matrix" id="matrix" role="group" aria-label="Pattern puzzle"></div>
+    <div class="options" id="options" role="group" aria-label="Answers"></div>
+  </div></div>
+</section>
 
-  <!-- PROJECTS -->
-  <section class="proj" id="projects" aria-labelledby="proj-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="proj-h">More projects</h2>
-      </div>
-      <ul class="plist">
-        <li>
-          <h3>AI Study Agents</h3>
-          <p>AI agents that summarize course material, and dashboards that turn it into explanations and quizzes. I shared them with classmates, who found them helpful for studying.</p>
-          <span>AI agents, automation</span>
-        </li>
-        <li>
-          <h3>Movie Recommendation System</h3>
-          <p>Item-based collaborative filtering on 100,000 ratings. Its error on unseen ratings (RMSE 0.911) is 19% lower than the average-rating baseline. Team project for an Artificial Intelligence course.</p>
-          <span>Python, scikit-learn, KNN <a href="https://github.com/itsReevay/movie-recommendation-system" target="_blank" rel="noopener">Code on GitHub</a></span>
-        </li>
-        <li>
-          <h3>Mstaml UX Redesign</h3>
-          <p>Redesign study of a Saudi second-hand marketplace. I wrote its two personas and six usage scenarios. Team project for a Human-Computer Interaction course.</p>
-          <span>UX, personas, scenarios <a href="https://github.com/itsReevay/mstaml-ux-redesign" target="_blank" rel="noopener">Case study on GitHub</a></span>
-        </li>
-      </ul>
-    </div>
-  </section>
+<div class="band" data-m="arch" data-c="RYW,BYW"></div>
 
-  <!-- MAWHIBA -->
-  <section class="maw" id="mawhiba" aria-labelledby="maw-h">
-    <div class="wrap maw-grid">
-      <div class="maw-text">
-        <h2 id="maw-h">Selected twice as a gifted student.</h2>
-        <p class="sec-sub">Mawhiba is Saudi Arabia's national program for gifted students. I passed its giftedness test in grade 6 and again in grade 9, and studied at Alfaisaliah School for Gifted in Jeddah from 2016 to 2022.</p>
-        <ul class="maw-more">
-          <li><strong>98.78%</strong><span>high school grade</span></li>
-          <li><strong>2nd round</strong><span>Kangaroo Math Competition 2018, the only student in my class to reach it</span></li>
-        </ul>
-      </div>
-      <div class="scores">
-        <div class="score">
-          <p class="score-when">Grade 6, 2016</p>
-          <p class="score-num"><strong>720</strong> / 880</p>
-          <div class="score-bar" style="--w:81.8%; --cut:75.6%" aria-hidden="true"><span></span><i></i></div>
-          <p class="score-cap">Above 665, the cut-off for the top 5%</p>
-        </div>
-        <div class="score">
-          <p class="score-when">Grade 9, 2019</p>
-          <p class="score-num"><strong>700</strong> / 880</p>
-          <div class="score-bar" style="--w:79.5%" aria-hidden="true"><span></span></div>
-          <p class="score-cap">Entered the gifted high school</p>
-        </div>
-      </div>
+<!-- Rasd -->
+<section class="rasd" id="rasd">
+  <div class="in head">
+    <h2 data-ar="رصد يلقى الدخول اللي يكسر النمط">Rasd finds the login that breaks the pattern</h2>
+    <p class="lead" data-ar="مشروع تخرجي على مدى سنة كاملة. كلمة السر المسروقة تعطي دخول شكله طبيعي. رصد يتعلم كيف يدخل كل موظف عادةً، ويقارنه بزملائه، وينبّه على أي دخول غريب مع سبب يقدر إنسان يراجعه.">My year-long graduation project. A stolen password still produces a login that looks normal. Rasd learns how each person usually signs in, compares them with their team, and flags what is out of character, with a reason a human can check.</p>
+  </div>
+  <div class="in desk">
+    <div>
+      <p class="hint" data-ar="كل صف موظف، وكل قطعة دخول واحد. اضغط أي قطعة.">Each row is an employee. Each tile is one login. Tap any tile.</p>
+      <div class="logins" id="logins"></div>
+      <p class="note" data-ar="بيانات مصطنعة لشركة وهمية اسمها وسام، بأوزان مبسطة.">Made-up data from an invented company called Wisam, with simplified weights.</p>
     </div>
-  </section>
+    <div class="side">
+      <label for="line"><span data-ar="خط التنبيه">Alert line</span> <output id="lineval" for="line">70</output></label>
+      <input id="line" type="range" min="20" max="95" step="5" value="70">
+      <div class="tally"><p><b id="caught"></b><span data-ar="هجمات انكشفت">attacks caught</span></p><p><b id="blamed"></b><span data-ar="أبرياء انشك فيهم">innocent people flagged</span></p></div>
+      <p id="verdict" aria-live="polite"></p>
+      <div class="why" id="why" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="in">
+    <h3 class="big" data-ar="كيف يشتغل">How it works</h3>
+    <ol class="steps">
+      <li><h4 data-ar="يستقبل">Collect</h4><p data-ar="أحداث الأمان من شبكة ويندوز تجريبية تتحول لجهاز واحد، وكل شي يشتغل بدون إنترنت.">Security events from a lab Windows domain are forwarded to one workstation. Everything runs offline.</p></li>
+      <li><h4 data-ar="يوصف">Describe</h4><p data-ar="كل جلسة تصير صف خصائص: عادات الشخص، مقارنته بفريقه، شكل الدخول، وKerberos.">Each session becomes a row of features: personal habits, team comparison, login structure and Kerberos.</p></li>
+      <li><h4 data-ar="يقيّم">Score</h4><p data-ar="Isolation Forest وLocal Outlier Factor يقيسون الغرابة، ولازم يتفوقون على قواعد بسيطة.">Isolation Forest and Local Outlier Factor measure how odd it is, and must beat a set of simple rules.</p></li>
+      <li><h4 data-ar="يشرح">Explain</h4><p data-ar="كل تنبيه يجي معه جملة، وأهم الأسباب، ونمط الموظف الطبيعي، والأحداث الأصلية.">Every alert comes with a sentence, its top reasons, the person’s normal profile and the raw events.</p></li>
+      <li><h4 data-ar="يقيس">Measure</h4><p data-ar="نتيجة منفصلة لكل أسلوب من 6 أساليب هجوم، مربوطة بإطار MITRE ATT&amp;CK.">A separate result for each of 6 attack techniques, mapped to MITRE ATT&amp;CK.</p></li>
+      <li><h4 data-ar="يراجع">Review</h4><p data-ar="فريق الأمن يراجع في لوحة تحكم ويسأل الموظف قبل أي حكم. ما فيه إجراء تلقائي.">A security team reviews it in a dashboard and asks the employee before any judgment. Nothing is automatic.</p></li>
+    </ol>
+    <dl class="facts">
+      <div><dt data-ar="مبني بـ">Built with</dt><dd dir="ltr">Python, scikit-learn, SQLite, Windows event logs</dd></div>
+      <div><dt data-ar="الحالة">Status</dt><dd data-ar="النظام الأساسي شغال، ومستمر حتى 2027">Core system working, continuing into 2027</dd></div>
+      <div><dt data-ar="الخطوة الجاية">Next</dt><dd data-ar="نموذج sequence autoencoder، واختبار على بيانات عامة خارجية، وشركة أكبر">A sequence autoencoder, a public external dataset and a larger simulated company</dd></div>
+    </dl>
+  </div>
+</section>
 
-  <!-- EXPERIENCE -->
-  <section class="exp" id="experience" aria-labelledby="exp-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="exp-h">Experience</h2>
-      </div>
-      <ol class="timeline">
-        <li>
-          <div class="tl-when">Jan 2026 to Nov 2026</div>
-          <div class="tl-body">
-            <h3>Technical Support Specialist, Burj eSIM</h3>
-            <p class="tl-key">Dashboard and API integration for a platform with more than 500,000 users.</p>
-            <ul>
-              <li>Worked on improving the company dashboard and on API integration.</li>
-              <li>Diagnosed eSIM provisioning failures and escalated network faults to the providers.</li>
-              <li>Tested new app releases and reported bugs to the development team.</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <div class="tl-when">Jun 2026 to Aug 2026</div>
-          <div class="tl-body">
-            <h3>IT Trainee, Government General Hospital</h3>
-            <p class="tl-key">200 hours of cooperative training in the IT department.</p>
-            <ul>
-              <li>Traced a blood lab barcode printing failure to a network fault and restored service.</li>
-              <li>Helped complete and laser test a fiber optic link between two hospital sites.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
+<div class="band" data-m="tri" data-c="RYB,YGW"></div>
 
-  <!-- SKILLS -->
-  <section class="skills" id="skills" aria-labelledby="skills-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="skills-h">Skills</h2>
+<!-- Projects -->
+<section class="films" id="projects">
+  <div class="in two">
+    <div>
+      <h2 data-ar="نظام توصية الأفلام">Movie recommendation system</h2>
+      <p class="lead" data-ar="يتوقع وش بيعجبك من نمط التقييمات بس، بدون ما يعرف نوع الفيلم ولا قصته.">It guesses what you will like from the pattern of ratings alone, with no genres or plots.</p>
+      <p data-ar="اختبرته على 20% من 100,000 تقييم ما شافها النموذج، وكان خطؤه أقل بـ 19% من أبسط توقع. بدأ كمشروع فريق في مقرر الذكاء الاصطناعي، وبعدها صححت خط المقارنة وأضفت التقييم.">Tested on the 20% of 100,000 ratings the model never saw, its error is 19% lower than the simplest guess. It started as a team project for an Artificial Intelligence course. I later corrected the baseline and added the evaluation.</p>
+      <div class="bars" role="group" aria-label="Error on unseen ratings">
+        <h4 data-ar="الخطأ على تقييمات جديدة (RMSE)، الأقل أفضل">Error on unseen ratings (RMSE), lower is better</h4>
+        <p style="--v:100%"><span data-ar="متوسط كل التقييمات">Average of all ratings</span><b>1.124</b></p>
+        <p style="--v:90.9%"><span data-ar="متوسط كل فيلم">Average of each movie</span><b>1.022</b></p>
+        <p class="win" style="--v:81.1%"><span data-ar="النظام (KNN)">This system (KNN)</span><b>0.911</b></p>
       </div>
-      <div class="sk-grid">
-        <div>
-          <h3>AI and machine learning</h3>
-          <ul><li>scikit-learn</li><li>pandas</li><li>Anomaly detection</li><li>Recommender systems</li><li>AI agents</li></ul>
-        </div>
-        <div>
-          <h3>Programming and tools</h3>
-          <ul><li>Python</li><li>Java</li><li>C++</li><li>SQL</li><li>Git and Linux (currently learning)</li></ul>
-        </div>
-        <div>
-          <h3>Soft skills</h3>
-          <ul><li>Problem solving</li><li>Critical thinking</li><li>Teamwork and communication</li><li>Adaptability</li><li>Quick learner, passionate</li></ul>
-        </div>
-        <div>
-          <h3>Languages</h3>
-          <ul><li>Arabic, native</li><li>English, C1</li></ul>
-        </div>
-      </div>
+      <p class="links"><a href="https://github.com/itsReevay/movie-recommendation-system" data-ar="الكود على GitHub">Code on GitHub</a><span dir="ltr">Python, scikit-learn, KNN</span></p>
     </div>
-  </section>
+    <div class="play">
+      <h3 data-ar="قيّم، وشوف الباقي يتغير">Rate a few, watch the rest move</h3>
+      <div id="films"></div>
+      <p class="note" data-ar="نفس الطريقة على ستة أفلام خيالية وستة مشاهدين.">The same method on six invented films and six invented viewers.</p>
+    </div>
+  </div>
+</section>
 
-  <!-- EDUCATION -->
-  <section class="edu" aria-labelledby="edu-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="edu-h">Education and certifications</h2>
-      </div>
-      <div class="edu-grid">
-        <div class="degree">
-          <p class="gpa"><strong>4.53</strong> / 5.00 GPA</p>
-          <h3>Bachelor of Science in Computer Science</h3>
-          <p>King Abdulaziz University, Jeddah. Aug 2022 to Jun 2027, expected.</p>
-          <p>Certificate of Academic Excellence, 2022/2023 and 2023/2024.</p>
-        </div>
-        <ul class="certs">
-          <li><span><strong>Introductory Cybersecurity Training, 40 hours</strong>KAUST Academy and NCA</span><time>Feb 2025</time></li>
-          <li><span><strong>Summer Enrichment Program, 60 hours</strong>Saudi Aramco</span><time>Aug 2021</time></li>
-        </ul>
-      </div>
+<section class="agents">
+  <div class="in">
+    <div class="head">
+      <h2 data-ar="وكلاء المذاكرة">AI study agents</h2>
+      <p class="lead" data-ar="وكلاء ذكاء اصطناعي يلخصون مادة المقرر، ولوحات تحولها إلى شرح واختبارات. شاركتها مع زملائي وفادتهم في المذاكرة.">AI agents that summarize course material, and dashboards that turn it into explanations and quizzes. I shared them with classmates, who found them helpful for studying.</p>
     </div>
-  </section>
+    <div class="row" id="topics" role="group" aria-label="Lecture"></div>
+    <div class="flow" id="flow"></div>
+    <p class="note" data-ar="محتوى تجريبي مكتوب لهذه الصفحة.">Sample content written for this page.</p>
+  </div>
+</section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <div class="wrap">
-      <h2 id="contact-h">If something here fits your team, I'd like to hear from you.</h2>
-      <a class="mail" href="mailto:RayanStriker@gmail.com">RayanStriker@gmail.com</a>
-      <div class="contact-acts">
-        <button type="button" class="btn" id="copy">Copy email</button>
-        <a class="btn" href="https://www.linkedin.com/in/rayan-alshehri-cs/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/itsReevay" target="_blank" rel="noopener">GitHub</a>
-      </div>
+<section class="mstaml">
+  <div class="in two">
+    <div>
+      <h2 data-ar="إعادة تصميم مستعمل">Mstaml UX redesign</h2>
+      <p class="lead" data-ar="دراسة لتسريع التصفح في سوق سعودي للمستعمل: ضغطات أقل، كلام أقل، وصور أكبر.">A study on making a Saudi second-hand marketplace faster to browse: fewer clicks, less text and bigger images.</p>
+      <p data-ar="دوري كان الشخصيتين وسيناريوهات الاستخدام الستة والعرض. زملائي سووا مقارنة المنافسين وشاشات النموذج. مشروع فريق في مقرر تفاعل الإنسان والحاسب، 2026.">My part was the two personas, their six usage scenarios and the presentation. My teammates did the competitor comparison and the prototype screens. Team project for a Human-Computer Interaction course, 2026.</p>
+      <p class="links"><a href="https://github.com/itsReevay/mstaml-ux-redesign" data-ar="الدراسة على GitHub">Case study on GitHub</a></p>
     </div>
-  </section>
+    <div class="who">
+      <div class="faces" id="faces" role="group" aria-label="Personas"></div>
+      <div id="persona" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<div class="band" data-m="lozenge" data-c="YRW,GYW"></div>
+
+<!-- Training -->
+<section class="training" id="training">
+  <div class="in two">
+    <div>
+      <h2 data-ar="200 ساعة في تقنية معلومات مستشفى">200 hours in a hospital’s IT department</h2>
+      <p class="lead" data-ar="تدريب تعاوني في مستشفى حكومي عام، من يونيو إلى أغسطس 2026.">Cooperative training at a government general hospital, June to August 2026.</p>
+    </div>
+    <figure><svg id="fiber" viewBox="0 0 640 300" role="img" aria-label="A fiber cable between two hospital buildings"></svg>
+      <button id="light" type="button" data-ar="مرّر الضوء في الألياف">Send light down the fiber</button></figure>
+  </div>
+  <ul class="in jobs">
+    <li class="main"><h3 data-ar="العطل كان في الشبكة، مو في الطابعة">The fault was the network, not the printer</h3><p data-ar="باركود مختبر الدم وقف عن الطباعة. تتبعت العطل إلى الشبكة ورجّعت الخدمة.">Barcodes in the blood lab stopped printing. I traced the failure to the network and got it working again.</p></li>
+    <li><h3 data-ar="ألياف بين موقعين">Fiber between two sites</h3><p data-ar="ساعدت في إكمال وصلة الألياف بين موقعين للمستشفى، وفحصناها بالليزر.">Helped finish a fiber optic link between two hospital sites and test it with a laser.</p></li>
+    <li><h3 data-ar="صلاحية طبيب">A doctor’s access</h3><p data-ar="رجّعت لأحد الأطباء صلاحية وصف الأدوية.">Restored a physician’s permission to prescribe.</p></li>
+    <li><h3 data-ar="مركز البيانات">Data center</h3><p data-ar="اشتغلت على تأمين منافذ السويتشات.">Worked on switch port security.</p></li>
+    <li><h3 data-ar="بلاغات الدعم">Helpdesk</h3><p data-ar="حسابات Active Directory مقفلة، تعارض عناوين IP، طابعة مشتركة، وتثبيت برامج.">Locked Active Directory accounts, IP conflicts, a shared printer and software installs.</p></li>
+  </ul>
+</section>
+
+<!-- Certificates -->
+<section class="certs" id="certificates">
+  <div class="in">
+    <h2 data-ar="الشهادات">Certificates</h2>
+    <ul id="certs"></ul>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <svg id="village" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Stone houses of Aseer at dusk with lit windows"></svg>
+  <div class="in">
+    <h2 data-ar="الباب مفتوح">The door is open</h2>
+    <p class="lead" data-ar="إذا فيه شي هنا يناسب فريقك، يسعدني أسمع منك.">If something here fits your team, I would like to hear from you.</p>
+    <p class="mail"><a href="mailto:RayanStriker@gmail.com" dir="ltr">RayanStriker@gmail.com</a></p>
+    <p class="row"><button id="copy" type="button" data-ar="انسخ الإيميل">Copy email</button><a href="https://www.linkedin.com/in/rayan-alshehri-cs/">LinkedIn</a><a href="https://github.com/itsReevay">GitHub</a></p>
+  </div>
+</section>
 </main>
 
-<footer class="foot">
-  <div class="wrap"><span>© 2026 Rayan Alshehri</span><span>Riyadh, Saudi Arabia</span></div>
-</footer>
+<footer><div class="in">
+  <p data-ar="النقوش مستوحاة من القط العسيري، فن رسم الجدران في عسير، ومرسومة هنا بالكود.">The patterns follow Al-Qatt Al-Asiri, the wall painting of Aseer, drawn here in code.</p>
+  <p data-ar="© 2026 ريان الشهري">© 2026 Rayan Alshehri</p>
+</div></footer>
 
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/site.js"></script>
+<script src="paint.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
