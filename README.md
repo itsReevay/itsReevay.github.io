@@ -2,11 +2,12 @@
 
 My personal site: https://itsreevay.github.io
 
-One idea runs through it: find the thing that breaks the pattern. The page is painted like a wall of Al-Qatt Al-Asiri, the wall painting of Aseer, and every motif is drawn in code. It is in English and Arabic.
+It opens on the Sarawat mountains above a sea of fog, where you can drag the sun across the day. Below that are my projects, Mawhiba, training and certificates, each with one small thing to try. It is in English and Arabic.
 
 Plain HTML, CSS and JavaScript, with no build step.
 
 - `index.html`: the content in both languages
-- `paint.js`: the colors and motifs
-- `app.js`: the wall, the puzzles and the project demos
-- `fonts/`: Kufam and Readex Pro (SIL Open Font License)
+- `sky.js`: the mountains, fog and sky, drawn live with WebGL
+- `site.js`: the project demos and the certificates
+- `certs/`: pictures of the certificates
+- `fonts/`: El Messiri, Hanken Grotesk and IBM Plex Sans Arabic (SIL Open Font License)
