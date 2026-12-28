@@ -12,7 +12,7 @@ p{margin:0;max-width:58ch;text-wrap:pretty}ul,ol,dl,dd{list-style:none;margin:0;
 .lead{font-size:clamp(20px,1.75vw,25px);line-height:1.45}.fine{font-size:15px;color:var(--soft)}
 :focus-visible{outline:2px solid var(--sun);outline-offset:5px;border-radius:6px}
 .skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:12px;top:12px;z-index:9;background:#000;padding:10px}
-#sky{position:fixed;inset:0;width:100%;height:100%;height:100lvh;z-index:-1}
+#sky{position:fixed;inset:0;width:100%;height:100%;height:100lvh;z-index:-1}#still{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1}#still div{position:absolute;inset:0;background:center/cover no-repeat;opacity:0}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .btn{font-weight:600;font-size:17px;line-height:1.2;background:var(--ink);color:#14211f;border-radius:99px;padding:16px 28px;text-decoration:none;display:inline-block;transition:background-color .2s}.btn:hover{background:var(--sun)}
 .link{font-weight:500;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:7px;text-decoration-thickness:1.5px;padding-block:12px;transition:text-decoration-color .2s}.link:hover{text-decoration-color:var(--sun)}

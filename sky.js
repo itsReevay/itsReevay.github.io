@@ -2,7 +2,16 @@
    sky.hour runs 0 night, .25 dawn, .5 day, .75 sunset, 1 night. */
 const sky = { dir: 1, hour: .235, to: .235, x: -9, y: -9, lift: 0, on: true };
 {
-  const cv = document.getElementById('sky'), gl = cv.getContext('webgl', { antialias: false, alpha: false }), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = document.getElementById('sky'); let gl = null, dead = false; try { gl = cv.getContext('webgl', { antialias: false, alpha: false }); } catch (e) {}
+  /* Where the scene cannot be drawn live, four still pictures of it fade into each other */
+  const still = () => {
+    if (dead) return; dead = true; const box = document.createElement('div'); box.id = 'still'; box.setAttribute('aria-hidden', 'true');
+    const n = innerWidth < innerHeight ? 't' : 'w', l = [0, 1, 2, 3].map(i => { const d = document.createElement('div'); d.style.backgroundImage = `url(still/${n}${i}.webp)`; box.append(d); return d; }); cv.replaceWith(box);
+    const go = () => { requestAnimationFrame(go); if (!sky.on || document.hidden) return; sky.hour += (sky.to - sky.hour) * .08; const h = Math.min(3.999, Math.max(0, sky.hour * 4)), a = Math.floor(h), z = (a + 1) % 4, f = Math.min(1, Math.max(0, (h - a - .12) / .76)); l.forEach((d, i) => { d.style.opacity = i === a ? 1 : i === z ? f : 0; d.style.zIndex = i === z ? 1 : 0; }); box.style.transform = sky.dir < 0 ? 'scaleX(-1)' : ''; };
+    go();
+  };
+  if (!gl) still(); cv.addEventListener('webglcontextlost', still);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (gl) {
     const F = `precision highp float;uniform vec2 r;uniform float t,h,l,d;uniform vec2 m;
 float H(float n){return fract(sin(n*127.1)*43758.5453);}float H2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -29,12 +38,12 @@ if(abs(gx)<W*(1.12-.2*yy)&&u.y<T&&u.y>B-.03){c=near*1.15+low*.05*(1.-night);c=mi
 float v=mist(vec2(p.x*1.2+t*.035,u.y*9.));c=mix(c,fog,clamp(smoothstep(.2,-.05,u.y)*(.35+v*.8)*.55*clear,0.,.8));
 c*=1.-.22*pow(length((u-.5)*vec2(1.,.9))*1.25,3.);c+=(H2(gl_FragCoord.xy+fract(t)*61.)-.5)*.022;gl_FragColor=vec4(c,1.);}`;
     const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; }, pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, F)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, F)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) still(); gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const at = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
     const U = {}; for (const k of 'rthlmd') U[k] = gl.getUniformLocation(pr, k);
     let q = Math.min(devicePixelRatio || 1, innerWidth < 800 ? 1.25 : 1), last = 0, mx = -9, my = -9, slow = 0, t = 40;
     const draw = now => {
-      requestAnimationFrame(draw); if (!sky.on || document.hidden) { last = now; return; }
+      if (dead) return; requestAnimationFrame(draw); if (!sky.on || document.hidden) { last = now; return; }
       const dt = Math.min(.06, (now - last) / 1000); last = now; if (!calm) t += dt; sky.hour += (sky.to - sky.hour) * (1 - Math.exp(-dt * 5));
       if (sky.x > -1) { if (mx < -1) { mx = sky.x; my = sky.y; } mx += (sky.x - mx) * .08; my += (sky.y - my) * .08; }
       const w = Math.round(cv.clientWidth * q), h = Math.round(cv.clientHeight * q); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
