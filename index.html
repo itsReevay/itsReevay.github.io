@@ -12,9 +12,9 @@
 <meta property="og:url" content="https://itsreevay.github.io/">
 <meta property="og:image" content="https://itsreevay.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg?v=6" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=8" type="image/svg+xml">
 <meta name="theme-color" content="#0e1a1c">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=8">
 </head>
 <body>
 <a class="skip" href="#work" data-ar="تجاوز إلى المشاريع">Skip to projects</a>
@@ -63,12 +63,14 @@
       <p data-ar="مشروع تخرجي على مدى سنة. يتعلم كيف يدخل كل موظف عادةً، وينبّه على الدخول الغريب مع السبب، وبعدها إنسان يقرر.">My year-long graduation project. It learns how each employee usually signs in, flags the login that does not fit, says why, and leaves the decision to a person.</p>
       <dl><div><dt data-ar="الأدوات">Built with</dt><dd dir="ltr">Python, scikit-learn, SQLite</dd></div><div><dt data-ar="الطريقة">Method</dt><dd dir="ltr">Isolation Forest, Local Outlier Factor</dd></div><div><dt data-ar="الحالة">Status</dt><dd data-ar="النظام الأساسي شغال، ومستمر حتى 2027">Core system working, continuing into 2027</dd></div></dl>
     </div>
-    <div class="try" id="rasd">
-      <p class="q" data-ar="هل هذا فعلاً عمر؟ حرّك وقت الدخول.">Is this really Omar? Drag the login time.</p>
-      <div class="dial"><svg id="dial" viewBox="0 0 320 320" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="23"></svg></div>
-      <div class="seg" id="dev" role="group" aria-label="Device"><button type="button" aria-pressed="true" data-ar="جهازه المعتاد">His usual laptop</button><button type="button" aria-pressed="false" data-ar="جهاز جديد">A new device</button></div>
-      <p class="ans" id="rans" aria-live="polite"></p>
-    </div>
+    <figure class="demo">
+      <div class="rasd" id="rasd" lang="en" dir="ltr">
+        <div class="rtop"><b>Rasd</b><span>Wisam, sign-ins today</span></div>
+        <ul class="rq" id="rq"></ul>
+        <div class="rd" id="rd" aria-live="polite"></div>
+      </div>
+      <figcaption data-ar="نموذج تفاعلي: اختر أي دخول وقرر. الشركة والموظفين من خيالي.">Interactive sample: pick a sign-in and decide. The company and its people are made up.</figcaption>
+    </figure>
   </article>
 
   <article class="job">
@@ -79,25 +81,13 @@
       <dl><div><dt data-ar="الأدوات">Built with</dt><dd dir="ltr">Python, scikit-learn, KNN</dd></div></dl>
       <a class="link" href="https://github.com/itsReevay/movie-recommendation-system" data-ar="الكود على GitHub">Code on GitHub</a>
     </div>
-    <div class="try">
-      <p class="q" data-ar="اضغط الأفلام اللي تعجبك، والباقي يترتب لك.">Tap the films you like. The rest sort themselves.</p>
-      <ul class="films" id="films"></ul>
-      <p class="fine" data-ar="ستة أفلام خيالية، بنفس الطريقة.">Six invented films, same method.</p>
-    </div>
-  </article>
-
-  <article class="job">
-    <div class="txt">
-      <h3 data-ar="وكلاء المذاكرة">AI study agents</h3>
-      <p class="lead" data-ar="محاضرة طويلة تصير ملخص وسؤال.">A long lecture becomes a summary and a question.</p>
-      <p data-ar="وكلاء ذكاء اصطناعي يلخصون مادة المقرر ويحولونها إلى شرح واختبارات. شاركتها مع زملائي وفادتهم في المذاكرة.">AI agents that summarize course material and turn it into explanations and quizzes. I shared them with classmates, who found them helpful for studying.</p>
-    </div>
-    <div class="try">
-      <p class="q" data-ar="اضغط، وشوف المحاضرة تختصر نفسها.">Press, and watch the lecture shorten itself.</p>
-      <p class="lecture" id="lecture"></p>
-      <div class="seg" id="mode" role="group" aria-label="Agent"><button type="button" aria-pressed="true" data-ar="المحاضرة">Lecture</button><button type="button" aria-pressed="false" data-ar="الملخص">Summary</button><button type="button" aria-pressed="false" data-ar="اختبرني">Quiz me</button></div>
-      <p class="ans" id="lans" aria-live="polite"></p>
-    </div>
+    <figure class="demo">
+      <div class="term" lang="en" dir="ltr">
+        <pre id="tout" tabindex="0" aria-live="polite"></pre>
+        <div class="tk" id="tk" role="group" aria-label="Run the program"></div>
+      </div>
+      <figcaption data-ar="اختر فيلم. النتائج هي مخرجات الكود الحقيقية على بيانات MovieLens 100K.">Pick a film. These are the program’s real results on MovieLens 100K.</figcaption>
+    </figure>
   </article>
 
   <article class="job">
@@ -107,42 +97,48 @@
       <p data-ar="كتبت الشخصيتين وسيناريوهات الاستخدام الستة والعرض. زملائي سووا مقارنة المنافسين وشاشات النموذج. مشروع فريق في تفاعل الإنسان والحاسب، 2026.">I wrote the two personas, their six usage scenarios and the presentation. My teammates did the competitor comparison and the prototype screens. Team project in Human-Computer Interaction, 2026.</p>
       <a class="link" href="https://github.com/itsReevay/mstaml-ux-redesign" data-ar="الدراسة على GitHub">Case study on GitHub</a>
     </div>
-    <div class="try">
-      <p class="q" data-ar="اسحب الخط: قبل وبعد.">Drag the line: before and after.</p>
-      <div class="ba" id="ba"><div class="after"></div><div class="before"></div><input type="range" min="0" max="100" value="52" aria-label="Before and after"><i></i></div>
-      <p class="fine" data-ar="رسم توضيحي للفكرة، مو شاشات المشروع.">A sketch of the idea, not the project’s screens.</p>
-    </div>
+    <figure class="demo">
+      <div class="mst" id="mst" lang="en" dir="ltr">
+        <div class="scr"><img src="shots/home.webp" width="1100" height="624" alt="Mstaml home screen with items grouped by category" loading="lazy"><img src="shots/search.webp" width="1100" height="624" alt="Search results for Toyota Avalon with a filter sidebar" loading="lazy"><img src="shots/product.webp" width="829" height="784" alt="Product page for a Toyota Camry" loading="lazy"><img src="shots/post.webp" width="828" height="784" alt="Form for posting an ad" loading="lazy"></div>
+        <div class="mtabs" role="group" aria-label="Screen"><button type="button" aria-pressed="true">Home</button><button type="button" aria-pressed="false">Search</button><button type="button" aria-pressed="false">Product</button><button type="button" aria-pressed="false">Post an ad</button></div>
+      </div>
+      <figcaption data-ar="شاشات النموذج الحقيقية من المشروع، بناها زملائي.">The project’s real prototype screens, built by my teammates.</figcaption>
+    </figure>
   </article>
 </section>
 
 <section class="mawhiba" id="mawhiba" data-bg="#14283a">
-  <div class="head"><h2 data-ar="من أعلى 2% في المملكة">Top 2% of my grade in Saudi Arabia</h2>
-  <p class="lead" data-ar="موهبة هي البرنامج الوطني للموهوبين. في سادس ابتدائي جبت 720 من 880 في مقياسها. هي السبب اللي خلاني أحس إني مو شخص عادي، وإني لازم أكون فوق.">Mawhiba is the national program for gifted students. In grade 6 I scored 720 of 880 on its test. It is the reason I stopped seeing myself as ordinary, and the reason I expect to be near the top.</p></div>
-  <div class="curve"><svg id="curve" viewBox="0 0 1000 380" role="slider" tabindex="0" aria-valuemin="200" aria-valuemax="880"></svg><p class="fine" data-ar="اسحب النقطة. النسب من جدول موهبة لعام 2016، والمتوسط 500.">Drag the point. Percentages come from Mawhiba’s 2016 table, where the average is 500.</p></div>
+  <div class="top2">
+    <div class="head"><h2 data-ar="من أعلى 2% في المملكة">Top 2% of my grade in Saudi Arabia</h2>
+    <p class="lead" data-ar="موهبة هي البرنامج الوطني للموهوبين. في سادس ابتدائي جبت 720 من 880 في مقياسها. هي السبب اللي خلاني أحس إني مو شخص عادي، وإني لازم أكون فوق.">Mawhiba is the national program for gifted students. In grade 6 I scored 720 of 880 on its test. It is the reason I stopped seeing myself as ordinary, and the reason I expect to be near the top.</p></div>
+    <svg id="curve" viewBox="0 0 400 210" role="img"></svg>
+  </div>
   <ol class="years">
-    <li><b>2016</b><h3 data-ar="الاختبار الأول">First test</h3><p data-ar="سادس ابتدائي، 720 من 880.">Grade 6, 720 of 880.</p></li>
-    <li><b>2016</b><h3 data-ar="مدرسة للموهوبين">A school for the gifted</h3><p data-ar="مدارس الفيصلية للموهوبين بجدة، ست سنوات.">Alfaisaliah School for Gifted, Jeddah, for six years.</p></li>
-    <li><b>2018</b><h3 data-ar="كانجارو للرياضيات">Kangaroo math</h3><p data-ar="الدور الثاني، والوحيد من فصلي.">Second round, the only one from my class.</p></li>
-    <li><b>2019</b><h3 data-ar="الاختبار الثاني">Second test</h3><p data-ar="ثالث متوسط، 700 من 880.">Grade 9, 700 of 880.</p></li>
-    <li><b>2022</b><h3 data-ar="الثانوية">High school</h3><p data-ar="تخرجت بـ 98.78%.">Graduated with 98.78%.</p></li>
+    <li><b>2016</b><span data-ar="الاختبار الأول، 720 من 880">First test, 720 of 880</span></li>
+    <li><b>2016</b><span data-ar="مدارس الفيصلية للموهوبين">Alfaisaliah School for Gifted</span></li>
+    <li><b>2018</b><span data-ar="كانجارو للرياضيات، الدور الثاني">Kangaroo math, second round</span></li>
+    <li><b>2019</b><span data-ar="الاختبار الثاني، 700 من 880">Second test, 700 of 880</span></li>
+    <li><b>2022</b><span data-ar="الثانوية، 98.78%">High school, 98.78%</span></li>
   </ol>
 </section>
 
 <section class="training" id="training" data-bg="#33203a">
   <div class="head"><h2 data-ar="200 ساعة في مستشفى">200 hours in a hospital</h2>
-  <p class="lead" data-ar="تدريب تعاوني في قسم تقنية المعلومات بمستشفى حكومي عام، من يونيو إلى أغسطس 2026.">Cooperative training in the IT department of a government general hospital, June to August 2026.</p></div>
-  <div class="ward">
-    <div class="try">
-      <p class="q" data-ar="باركود مختبر الدم وقف عن الطباعة. وين العطل؟">Barcodes in the blood lab stopped printing. Where is the fault?</p>
-      <div class="chain" id="chain" role="group"><button type="button" data-ar="الطابعة">The printer</button><button type="button" data-ar="الشبكة">The network</button><button type="button" data-ar="البرنامج">The software</button></div>
-      <p class="ans" id="cans" aria-live="polite"></p>
+  <p class="lead" data-ar="تدريب تعاوني في قسم تقنية المعلومات بمستشفى حكومي عام، صيف 2026. هذا اللي اشتغلت عليه، غرفة غرفة.">Cooperative training in the IT department of a government general hospital, summer 2026. What I worked on, room by room.</p></div>
+  <div class="site">
+    <div class="block main">
+      <div class="room lab"><svg viewBox="0 0 440 104" aria-hidden="true"><path d="M10 54h128v5H10z" fill="#2a1630"/><rect x="18" y="18" width="10" height="34" rx="5" fill="#fff" opacity=".65"/><rect x="18" y="36" width="10" height="16" rx="5" fill="#b3344a"/><rect x="35" y="14" width="10" height="38" rx="5" fill="#fff" opacity=".65"/><rect x="35" y="33" width="10" height="19" rx="5" fill="#b3344a"/><rect x="52" y="20" width="10" height="32" rx="5" fill="#fff" opacity=".65"/><rect x="52" y="37" width="10" height="15" rx="5" fill="#d98a2b"/><rect x="69" y="15" width="10" height="37" rx="5" fill="#fff" opacity=".65"/><rect x="69" y="34" width="10" height="18" rx="5" fill="#b3344a"/><rect x="86" y="18" width="10" height="34" rx="5" fill="#fff" opacity=".65"/><rect x="86" y="36" width="10" height="16" rx="5" fill="#7a4a8c"/><rect x="103" y="14" width="10" height="38" rx="5" fill="#fff" opacity=".65"/><rect x="103" y="33" width="10" height="19" rx="5" fill="#b3344a"/><rect x="120" y="19" width="10" height="33" rx="5" fill="#fff" opacity=".65"/><rect x="120" y="36" width="10" height="16" rx="5" fill="#d98a2b"/><path d="M10 100h420v4H10z" fill="#2a1630"/><path d="M28 100V80h64v20z" fill="#2a1630"/><path d="M34 86h22v8H34z" fill="#ffd3a3"/><circle cx="78" cy="90" r="4" fill="#9fe0c0"/><path d="M248 51c44 0 38 42 74 42s28-42 64-42" fill="none" stroke="#2a1630" stroke-width="3.5"/><rect x="176" y="36" width="72" height="30" rx="4" fill="#2a1630"/><rect x="184" y="43" width="22" height="5" fill="#9fe0c0"/><path d="M186 62h52v32l-5-4-5 4-5-4-6 4-5-4-6 4-5-4-5 4-5-4-5 4z" fill="#fff"/><rect x="192" y="70" width="2" height="15" fill="#2a1630"/><rect x="196" y="70" width="1" height="15" fill="#2a1630"/><rect x="199" y="70" width="3" height="15" fill="#2a1630"/><rect x="204" y="70" width="1" height="15" fill="#2a1630"/><rect x="207" y="70" width="2" height="15" fill="#2a1630"/><rect x="211" y="70" width="1" height="15" fill="#2a1630"/><rect x="214" y="70" width="3" height="15" fill="#2a1630"/><rect x="219" y="70" width="1" height="15" fill="#2a1630"/><rect x="222" y="70" width="2" height="15" fill="#2a1630"/><rect x="226" y="70" width="1" height="15" fill="#2a1630"/><rect x="229" y="70" width="3" height="15" fill="#2a1630"/><rect x="384" y="36" width="32" height="30" rx="4" fill="#fff"/><path d="M392 58V46h4v-4h8v4h4v12z" fill="#2a1630"/><circle class="led" style="--d:0s" cx="322" cy="93" r="7" fill="#c8264a"/></svg>
+        <h3 data-ar="مختبر الدم">Blood lab</h3><p data-ar="ملصقات الباركود وقفت عن الطباعة. الطابعة كانت سليمة والعطل من الشبكة. تتبعته ورجّعت الطباعة.">Barcode labels stopped printing. The printer was fine, the network was not. I traced the fault and got the labels printing again.</p></div>
+      <div class="room doc"><svg viewBox="0 0 150 104" aria-hidden="true"><rect x="28" y="22" width="78" height="52" rx="4" fill="#2a1630"/><rect x="33" y="27" width="68" height="42" fill="#fff"/><path d="M40 35h28M40 43h40M40 51h22" stroke="#2a1630" stroke-width="3"/><path d="m78 56 6 6 11-14" fill="none" stroke="#2f8f6b" stroke-width="4.5"/><path d="M60 74h14v14H60zM10 88h130v5H10zM16 93h5v11h-5zM129 93h5v11h-5z" fill="#2a1630"/><path d="M118 88V74h12v14z" fill="#b3344a"/><path d="M124 74c-9-3-10-13-6-19 5 4 7 10 6 19 0-10 4-16 10-18 2 9-2 16-10 18z" fill="#2f8f6b"/></svg>
+        <h3 data-ar="العيادة">Clinic</h3><p data-ar="رجّعت لطبيب صلاحية وصف الأدوية.">Gave a physician back the permission to prescribe.</p></div>
+      <div class="room desk"><svg viewBox="0 0 150 104" aria-hidden="true"><rect x="16" y="30" width="54" height="40" rx="3" fill="#2a1630"/><rect x="21" y="35" width="44" height="30" fill="#ffd9a8"/><path d="M36 50v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#2a1630" stroke-width="3"/><rect x="33" y="49" width="20" height="13" rx="2" fill="#2a1630"/><rect x="80" y="30" width="54" height="40" rx="3" fill="#2a1630"/><rect x="85" y="35" width="44" height="30" fill="#c9ecdc"/><path d="M107 41v13m-6-6 6 6 6-6M96 59h22" fill="none" stroke="#2a1630" stroke-width="3"/><path d="M39 70h8v13h-8zM103 70h8v13h-8zM6 83h138v5H6zM12 88h5v16h-5zM133 88h5v16h-5z" fill="#2a1630"/></svg>
+        <h3 data-ar="مكتب الدعم">Help desk</h3><p data-ar="حسابات مقفلة، وتعارض عناوين IP، وتثبيت برامج.">Locked accounts, IP conflicts and software installs.</p></div>
+      <div class="room data"><svg viewBox="0 0 440 104" aria-hidden="true"><path d="M8 6h374" stroke="#2a1630" stroke-width="3"/><path d="M77 6v6M123 6v6M215 6v6M261 6v6M353 6v6" stroke="#2a1630" stroke-width="3"/><rect x="12" y="24" width="38" height="76" rx="2" fill="#2a1630"/><rect x="17" y="32" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.99s" cx="41" cy="35.5" r="1.7" fill="#9fe0c0"/><rect x="17" y="45" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.98s" cx="41" cy="48.5" r="1.7" fill="#9fe0c0"/><rect x="17" y="58" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.66s" cx="41" cy="61.5" r="1.7" fill="#9fe0c0"/><rect x="17" y="71" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.65s" cx="41" cy="74.5" r="1.7" fill="#9fe0c0"/><rect x="17" y="84" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.33s" cx="41" cy="87.5" r="1.7" fill="#9fe0c0"/><rect x="58" y="12" width="38" height="88" rx="2" fill="#2a1630"/><rect x="63" y="19" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.65s" cx="87" cy="22.5" r="1.7" fill="#9fe0c0"/><rect x="63" y="32" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.33s" cx="87" cy="35.5" r="1.7" fill="#9fe0c0"/><rect x="63" y="45" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.32s" cx="87" cy="48.5" r="1.7" fill="#9fe0c0"/><rect x="63" y="58" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.00s" cx="87" cy="61.5" r="1.7" fill="#9fe0c0"/><rect x="63" y="71" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.99s" cx="87" cy="74.5" r="1.7" fill="#9fe0c0"/><rect x="63" y="84" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.98s" cx="87" cy="87.5" r="1.7" fill="#9fe0c0"/><rect x="104" y="12" width="38" height="88" rx="2" fill="#2a1630"/><rect x="109" y="19" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.99s" cx="133" cy="22.5" r="1.7" fill="#9fe0c0"/><rect x="109" y="32" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.98s" cx="133" cy="35.5" r="1.7" fill="#9fe0c0"/><rect x="109" y="45" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.66s" cx="133" cy="48.5" r="1.7" fill="#9fe0c0"/><rect x="109" y="58" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.65s" cx="133" cy="61.5" r="1.7" fill="#9fe0c0"/><rect x="109" y="71" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.33s" cx="133" cy="74.5" r="1.7" fill="#9fe0c0"/><rect x="109" y="84" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.32s" cx="133" cy="87.5" r="1.7" fill="#9fe0c0"/><rect x="150" y="24" width="38" height="76" rx="2" fill="#2a1630"/><rect x="155" y="32" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.32s" cx="179" cy="35.5" r="1.7" fill="#9fe0c0"/><rect x="155" y="45" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.00s" cx="179" cy="48.5" r="1.7" fill="#9fe0c0"/><rect x="155" y="58" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.99s" cx="179" cy="61.5" r="1.7" fill="#9fe0c0"/><rect x="155" y="71" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.98s" cx="179" cy="74.5" r="1.7" fill="#9fe0c0"/><rect x="155" y="84" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.66s" cx="179" cy="87.5" r="1.7" fill="#9fe0c0"/><rect x="196" y="12" width="38" height="88" rx="2" fill="#2a1630"/><rect x="201" y="19" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.98s" cx="225" cy="22.5" r="1.7" fill="#9fe0c0"/><rect x="201" y="32" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.66s" cx="225" cy="35.5" r="1.7" fill="#9fe0c0"/><rect x="201" y="45" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.65s" cx="225" cy="48.5" r="1.7" fill="#9fe0c0"/><rect x="201" y="58" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.33s" cx="225" cy="61.5" r="1.7" fill="#9fe0c0"/><rect x="201" y="71" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.32s" cx="225" cy="74.5" r="1.7" fill="#9fe0c0"/><rect x="201" y="84" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.00s" cx="225" cy="87.5" r="1.7" fill="#9fe0c0"/><rect x="242" y="12" width="38" height="88" rx="2" fill="#2a1630"/><rect x="247" y="19" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.32s" cx="271" cy="22.5" r="1.7" fill="#9fe0c0"/><rect x="247" y="32" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.00s" cx="271" cy="35.5" r="1.7" fill="#9fe0c0"/><rect x="247" y="45" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.99s" cx="271" cy="48.5" r="1.7" fill="#9fe0c0"/><rect x="247" y="58" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.98s" cx="271" cy="61.5" r="1.7" fill="#9fe0c0"/><rect x="247" y="71" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.66s" cx="271" cy="74.5" r="1.7" fill="#9fe0c0"/><rect x="247" y="84" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.65s" cx="271" cy="87.5" r="1.7" fill="#9fe0c0"/><rect x="288" y="24" width="38" height="76" rx="2" fill="#2a1630"/><rect x="293" y="32" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.65s" cx="317" cy="35.5" r="1.7" fill="#9fe0c0"/><rect x="293" y="45" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.33s" cx="317" cy="48.5" r="1.7" fill="#9fe0c0"/><rect x="293" y="58" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.32s" cx="317" cy="61.5" r="1.7" fill="#9fe0c0"/><rect x="293" y="71" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.00s" cx="317" cy="74.5" r="1.7" fill="#9fe0c0"/><rect x="293" y="84" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.99s" cx="317" cy="87.5" r="1.7" fill="#9fe0c0"/><rect x="334" y="12" width="38" height="88" rx="2" fill="#2a1630"/><rect x="339" y="19" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.00s" cx="363" cy="22.5" r="1.7" fill="#9fe0c0"/><rect x="339" y="32" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.99s" cx="363" cy="35.5" r="1.7" fill="#9fe0c0"/><rect x="339" y="45" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.98s" cx="363" cy="48.5" r="1.7" fill="#9fe0c0"/><rect x="339" y="58" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.66s" cx="363" cy="61.5" r="1.7" fill="#9fe0c0"/><rect x="339" y="71" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:1.65s" cx="363" cy="74.5" r="1.7" fill="#9fe0c0"/><rect x="339" y="84" width="28" height="7" fill="#4a2f52"/><circle class="led" style="--d:0.33s" cx="363" cy="87.5" r="1.7" fill="#9fe0c0"/><path d="M4 100h432v4H4z" fill="#2a1630"/><path d="M398 100V62h26v38z" fill="#8f6ca0"/><path d="M403 78v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#2a1630" stroke-width="3"/><rect x="401" y="77" width="20" height="14" rx="2" fill="#2a1630"/></svg>
+        <h3 data-ar="مركز البيانات">Data center</h3><p data-ar="تأمين منافذ السويتشات.">Security on the switch ports.</p></div>
     </div>
-    <ul class="did">
-      <li><h3 data-ar="وصلة ألياف">Fiber link</h3><p data-ar="ساعدت في إكمال وصلة بين موقعين للمستشفى، وفحصناها بالليزر.">Helped finish a link between two hospital sites and test it with a laser.</p></li>
-      <li><h3 data-ar="مركز البيانات">Data center</h3><p data-ar="اشتغلت على تأمين منافذ السويتشات.">Worked on switch port security.</p></li>
-      <li><h3 data-ar="الصلاحيات">Access</h3><p data-ar="رجّعت لأحد الأطباء صلاحية وصف الأدوية.">Restored a physician’s permission to prescribe.</p></li>
-      <li><h3 data-ar="الدعم الفني">Helpdesk</h3><p data-ar="حسابات مقفلة، تعارض عناوين IP، وتثبيت برامج.">Locked accounts, IP conflicts and software installs.</p></li>
-    </ul>
+    <div class="fiber"><svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path class="wire" d="M0 30C60 110 140 110 200 60" pathLength="100"/><path class="light" d="M0 30C60 110 140 110 200 60" pathLength="100"/></svg>
+      <h3 data-ar="وصلة الألياف">Fiber link</h3><p data-ar="ساعدت في إكمالها بين المبنيين، وفحصناها بالليزر.">Helped finish it between the two buildings, then tested it with a laser.</p></div>
+    <div class="block side" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -167,7 +163,7 @@
   <div class="pan"><img id="vimg" alt=""></div>
   <div class="bar"><p id="vname"></p><a id="vlink" target="_blank" rel="noopener" data-ar="تحقق من الشهادة">Verify certificate</a><button type="button" class="btn" id="vclose" data-ar="إغلاق">Close</button></div>
 </dialog>
-<script src="sky.js?v=6"></script>
-<script src="site.js?v=6"></script>
+<script src="sky.js?v=8"></script>
+<script src="site.js?v=8"></script>
 </body>
 </html>

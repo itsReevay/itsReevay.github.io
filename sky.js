@@ -13,7 +13,9 @@ const sky = { dir: 1, hour: .235, to: .235, x: -9, y: -9, lift: 0, on: true };
   if (!gl) still(); cv.addEventListener('webglcontextlost', still);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (gl) {
-    const F = `precision highp float;uniform vec2 r;uniform float t,h,l,d;uniform vec2 m;
+    gl.getExtension('OES_standard_derivatives');
+    const F = `#extension GL_OES_standard_derivatives : enable
+precision highp float;uniform vec2 r;uniform float t,h,l,d;uniform vec2 m;
 float H(float n){return fract(sin(n*127.1)*43758.5453);}float H2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(H(i),H(i+1.),f);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H2(i),H2(i+vec2(1,0)),f.x),mix(H2(i+vec2(0,1)),H2(i+1.),f.x),f.y);}
@@ -30,11 +32,12 @@ vec2 g=floor(gl_FragCoord.xy/3.);float st=H2(g);c+=vec3(.9,.92,1.)*step(.9975,st
 vec2 mn=vec2(.3*max(asp,.72),.84);float md=length((p-mn)*vec2(iso,1.));c+=(vec3(.75,.8,.95)*exp(-md*9.)*.22)*night;c=mix(c,vec3(.93,.93,.88),smoothstep(.03,.027,md)*night);
 float w=distance(p,vec2((m.x-.5)*max(asp,.72),m.y)),clear=1.-.75*exp(-w*w*34.);
 for(int i=0;i<7;i++){float k=float(i)/6.,q=p.x+(m.x>-1.?(m.x-.5)*.03*k*k:0.);float b=mix(.52,.015,pow(k,.85))+l*mix(.02,.16,k),e=b+ridge(q,k*6.)*mix(.13,.24,k)-.04;
-if(u.y<e){vec3 rc=mix(mix(low,mid,.45)*.86,near,pow(k,.62));float up=(e-u.y);rc+=low*.16*(1.-night)*(1.-k)*smoothstep(.02,0.,up);c=rc;
-float f=smoothstep(.0,mix(.13,.3,k),up)*mix(.92,.62,k);f*=clear;float v=mist(vec2(p.x*(1.5-.4*k)+t*(.018+.03*k)+k*9.,u.y*11.-t*.012));c=mix(c,mix(fog,low,.18*(1.-k)),clamp(f*(.45+1.05*v),0.,.97));
-if(i==5){for(int j=0;j<4;j++){float J=float(j),X=(.12+J*.062)*max(asp,.72)*1.1,gx=q-X,W=.0085+.004*H(J+3.),T=ridge(X,k*6.)*mix(.13,.24,k)-.04+b+.03+.022*H(J);}}}
-else if(i==5){for(int j=0;j<4;j++){float J=float(j),X=(.13+J*.058)*max(asp,.72),gx=p.x-X,W=.0082+.0045*H(J+3.),B=b+ridge(X,k*6.)*mix(.13,.24,k)-.04,T=B+.032+.026*H(J*3.+1.),yy=(u.y-B)/(T-B);
-if(abs(gx)<W*(1.12-.2*yy)&&u.y<T&&u.y>B-.03){c=near*1.15+low*.05*(1.-night);c=mix(c,vec3(.8),step(.93,yy)*.35);vec2 z=vec2(abs(gx)/W-.42,fract(yy*3.)-.5);float win=step(abs(z.x),.17)*step(abs(z.y),.2)*step(.28,yy)*step(yy,.95);c=mix(c,mix(vec3(.12,.14,.14),vec3(1.,.74,.36),max(night,1.-smoothstep(.16,.36,h)+smoothstep(.66,.85,h))),win);}}}}
+float sl=dFdx(e)*r.y,cov=clamp((e-u.y)*r.y/sqrt(1.+sl*sl)+.5,0.,1.);
+/* Stone towers stand on the ridge: they move with it, and their walls run down to the ground on every side */
+if(i==5&&cov<1.){for(int j=0;j<4;j++){float J=float(j),X=(.13+J*.058)*max(asp,.72),gx=q-X,W=.0082+.0045*H(J+3.),B=b+ridge(X,k*6.)*mix(.13,.24,k)-.04,T=B+.032+.026*H(J*3.+1.),yy=(u.y-B)/(T-B);
+if(abs(gx)<W*(1.12-.2*max(yy,0.))&&u.y<T){c=near*1.15+low*.05*(1.-night);c=mix(c,vec3(.8),step(.93,yy)*.35);vec2 z=vec2(abs(gx)/W-.42,fract(yy*3.)-.5);float win=step(abs(z.x),.17)*step(abs(z.y),.2)*step(.28,yy)*step(yy,.95);c=mix(c,mix(vec3(.12,.14,.14),vec3(1.,.74,.36),max(night,1.-smoothstep(.16,.36,h)+smoothstep(.66,.85,h))),win);}}}
+if(cov>0.){vec3 rc=mix(mix(low,mid,.45)*.86,near,pow(k,.62));float up=max(e-u.y,0.);rc+=low*.16*(1.-night)*(1.-k)*smoothstep(.02,0.,up);
+float f=smoothstep(.0,mix(.13,.3,k),up)*mix(.92,.62,k);f*=clear;float v=mist(vec2(p.x*(1.5-.4*k)+t*(.018+.03*k)+k*9.,u.y*11.-t*.012));rc=mix(rc,mix(fog,low,.18*(1.-k)),clamp(f*(.45+1.05*v),0.,.97));c=mix(c,rc,cov);}}
 float v=mist(vec2(p.x*1.2+t*.035,u.y*9.));c=mix(c,fog,clamp(smoothstep(.2,-.05,u.y)*(.35+v*.8)*.55*clear,0.,.8));
 c*=1.-.22*pow(length((u-.5)*vec2(1.,.9))*1.25,3.);c+=(H2(gl_FragCoord.xy+fract(t)*61.)-.5)*.022;gl_FragColor=vec4(c,1.);}`;
     const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; }, pr = gl.createProgram();

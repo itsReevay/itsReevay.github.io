@@ -26,69 +26,62 @@ hour.oninput = () => { mine = +hour.value; light(); };
 }
 addEventListener('pointermove', e => { sky.x = e.clientX / innerWidth; sky.y = 1 - e.clientY / innerHeight; }, { passive: true });
 
-/* One helper for things you drag along a path */
-const drag = (el, move) => { let on = false; el.addEventListener('pointerdown', e => { on = true; el.setPointerCapture(e.pointerId); move(e); }); el.addEventListener('pointermove', e => on && move(e)); ['pointerup', 'pointercancel'].forEach(k => el.addEventListener(k, () => on = false)); };
-const spot = (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
-
-/* Rasd: one login on a 24 hour dial */
-const HAB = [7.6, 7.9, 8.1, 8.2, 8.4, 8.7, 9, 9.4, 10.2, 11, 12.6, 13.1, 13.4, 14.2, 15, 15.6]; let when = 3.25, dev = 0;
-const pt = (h, r) => { const a = h / 24 * 2 * Math.PI - Math.PI / 2; return [160 + Math.cos(a) * r, 160 + Math.sin(a) * r]; };
-$('dial').innerHTML = '<g id="dg"></g><circle id="ring" cx="160" cy="160" r="132" fill="none" stroke="transparent" stroke-width="62" pointer-events="stroke"/>';
-const dial = () => {
-  const gap = Math.min(...HAB.map(h => { const d = Math.abs(h - when); return Math.min(d, 24 - d); })), late = Math.round(clamp((gap - .8) / 3.2, 0, 1) * 48), score = 6 + late + (dev ? 34 : 0), bad = score >= 70, odd = late > 20;
-  const col = bad ? '#ff7a5c' : score > 30 ? '#ffd08a' : '#9fe0c0', [x, y] = pt(when, 132), hh = Math.floor(when), mm = Math.floor((when % 1) * 60), arc = (() => { const [a, b] = pt(7.2, 132), [c, d] = pt(16, 132); return `M${a} ${b}A132 132 0 0 1 ${c} ${d}`; })();
-  $('dg').innerHTML = `<circle cx="160" cy="160" r="132" fill="none" stroke="rgba(245,240,232,.18)" stroke-width="2"/><path d="${arc}" fill="none" stroke="#9fe0c0" stroke-width="10" stroke-linecap="round" opacity=".32"/>${HAB.map(h => { const [a, b] = pt(h, 132); return `<circle cx="${a}" cy="${b}" r="4" fill="#9fe0c0"/>`; }).join('')}${[0, 6, 12, 18].map(h => { const [a, b] = pt(h, 106); return `<text x="${a}" y="${b + 5}">${String(h).padStart(2, '0')}</text>`; }).join('')}<text class="big" x="160" y="172" direction="ltr">${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}</text><text class="sm" x="160" y="198" style="fill:${col}">${L('score', 'الدرجة')} ${score}</text><circle cx="${x}" cy="${y}" r="24" fill="${col}" opacity=".22"/><circle cx="${x}" cy="${y}" r="13" fill="${col}"/>`;
-  $('dial').setAttribute('aria-valuenow', hh); $('dial').setAttribute('aria-label', L('Login time', 'وقت الدخول'));
-  $('rans').innerHTML = bad ? L('<b>Flagged.</b> A strange hour and a strange device. A person should check.', '<b>تنبيه.</b> وقت غريب وجهاز غريب. لازم إنسان يتأكد.') : odd && !dev ? L('<b>Odd, but not enough.</b> One strange sign does not make Omar a suspect.', '<b>غريب، بس ما يكفي.</b> علامة وحدة ما تخلي عمر مشتبه فيه.') : dev ? L('<b>Probably fine.</b> New laptop, usual hours.', '<b>غالباً طبيعي.</b> لابتوب جديد في وقته المعتاد.') : L('<b>That is Omar.</b> Just like every other day.', '<b>هذا عمر.</b> مثل كل يوم.');
-};
-drag($('ring'), e => { const p = spot($('dial'), e); when = ((Math.atan2(p.y - 160, p.x - 160) + Math.PI / 2) / (2 * Math.PI) * 24 + 24) % 24; dial(); });
-$('dial').onkeydown = e => { const d = { ArrowRight: .5, ArrowUp: .5, ArrowLeft: -.5, ArrowDown: -.5 }[e.key]; if (d) { e.preventDefault(); when = (when + d + 24) % 24; dial(); } };
-all('#dev button').forEach((b, i) => b.onclick = () => { dev = i; all('#dev button').forEach((q, j) => q.setAttribute('aria-pressed', i === j)); dial(); });
-draw.push(dial);
-
-/* Films: item-based neighbours with cosine similarity */
-const FILMS = [['The Lighthouse Keeper', 'حارس المنارة', [5, 4, 1, 0, 2, 5]], ['Engine Room Zero', 'غرفة المحركات', [1, 2, 5, 4, 5, 1]], ['Letters from Abha', 'رسائل من أبها', [4, 5, 2, 1, 1, 4]], ['Race to Yanbu', 'سباق ينبع', [2, 1, 4, 5, 4, 0]], ['The Quiet Orchard', 'البستان الهادي', [5, 5, 1, 2, 0, 4]], ['Orbit Thieves', 'لصوص المدار', [0, 1, 5, 5, 4, 2]]], like = new Set([0]);
-const avg = v => { const k = v.filter(Boolean); return k.reduce((a, b) => a + b, 0) / k.length; }, cos = (a, b) => { let d = 0, x = 0, y = 0; a.forEach((v, i) => { d += v * b[i]; x += v * v; y += b[i] * b[i]; }); return d / Math.sqrt(x * y); };
-const match = i => { if (!like.size) return .5; let n = 0, d = 0; like.forEach(j => { const s = cos(FILMS[i][2], FILMS[j][2]); n += s ** 2; d++; }); return n / d; };
-$('films').innerHTML = FILMS.map((_, i) => `<li><button type="button" data-i="${i}"><span></span><em></em></button></li>`).join(''); $('films').style.height = FILMS.length * 56 + 'px';
-const films = () => { const li = [...$('films').children], s = FILMS.map((_, i) => like.has(i) ? 2 + (6 - i) / 10 : match(i)), o = [...s.keys()].sort((a, b) => s[b] - s[a]); o.forEach((i, r) => { const b = li[i].firstChild, on = like.has(i), p = Math.round(match(i) * 100); li[i].style.transform = `translateY(${r * 56}px)`; b.setAttribute('aria-pressed', on); b.style.setProperty('--v', p + '%'); b.children[0].textContent = L(FILMS[i][0], FILMS[i][1]); b.children[1].textContent = on ? L('You like it', 'يعجبك') : like.size ? L(p + '% match', 'توافق ' + p + '%') : ''; }); };
-$('films').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; like.has(i) ? like.delete(i) : like.add(i); films(); }; draw.push(films);
-
-/* Study agents: *kept words* are the summary, [the gap] is the question */
-const LEC = [['Before two computers exchange any data over a network, *the client sends SYN* with a starting number, *the server answers SYN-ACK* to confirm that number and share its own, and *the client replies with* [ACK] , *so the connection opens* and data can finally move.', ['ACK', 'SYN', 'FIN']], ['قبل ما يتبادل جهازين أي بيانات على الشبكة، *العميل يرسل SYN* ومعه رقم بداية، *والسيرفر يرد بـ SYN-ACK* عشان يأكد الرقم ويرسل رقمه، وبعدها *العميل يرد بـ* [ACK] ، *فينفتح الاتصال* وتبدأ البيانات تتحرك.', ['ACK', 'SYN', 'FIN']]]; let mode = 0, picked = null;
-const lecture = () => {
-  const [t, o] = LEC[ar ? 1 : 0]; let k = false; $('lecture').className = 'lecture ' + ['', 'sum', 'quiz'][mode];
-  $('lecture').innerHTML = t.split(/(\*|\[.*?\])/).map(s => s === '*' ? (k = !k, '') : s[0] === '[' ? `<span class="k${mode === 2 && picked !== o[0] ? ' gap' : ''}">${mode === 2 && picked !== o[0] ? '&nbsp;' : s.slice(1, -1)}</span>` : `<span${k ? ' class="k"' : ''}>${s}</span>`).join('').replace(/<\/span><span> ([,،])/g, '</span><span>$1');
-  $('lans').innerHTML = mode < 1 ? '' : mode < 2 ? L('Read only the bright words. That is the summary.', 'اقرأ الكلمات المنورة بس. هذا هو الملخص.') : picked === o[0] ? L('<b>Right.</b> The connection is open.', '<b>صح.</b> الاتصال انفتح.') : `<span class="choice">${o.slice().sort().map(x => `<button type="button">${x}</button>`).join('')}</span>${picked ? '<br>' + L('Not that one.', 'مو هذي.') : ''}`;
-  all('#mode button').forEach((b, i) => b.setAttribute('aria-pressed', i === mode));
-};
-all('#mode button').forEach((b, i) => b.onclick = () => { const was = mode; mode = i; picked = null; if (was === 2 || i === 2) return lecture(); $('lecture').className = 'lecture ' + ['', 'sum', 'quiz'][i]; lecture.last = i; all('#mode button').forEach((q, j) => q.setAttribute('aria-pressed', i === j)); $('lans').innerHTML = i ? L('Read only the bright words. That is the summary.', 'اقرأ الكلمات المنورة بس. هذا هو الملخص.') : ''; });
-$('lans').onclick = e => { const b = e.target.closest('button'); if (b) { picked = b.textContent; lecture(); } }; draw.push(lecture);
-
-/* Mstaml: the same six ads as text, then as pictures */
+/* Rasd: a small working copy of the analyst's screen. Score = 0.4 rules + 0.4 isolation forest + 0.2 local outlier factor, alert at 70 */
 {
-  const car = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M4 40V28l12-3L28 10h34l16 15 14 3v12Z" fill="${c}"/><path d="M31 14h13v11H22ZM48 14h12l11 11H48Z" fill="#dfeef2"/><circle cx="24" cy="41" r="8" fill="#1b1b1b"/><circle cx="74" cy="41" r="8" fill="#1b1b1b"/><circle cx="24" cy="41" r="3" fill="#aaa"/><circle cx="74" cy="41" r="3" fill="#aaa"/></g>`, pad = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="22" y="0" width="52" height="52" rx="6" fill="#1f2426"/><rect x="26" y="4" width="44" height="44" rx="3" fill="${c}"/></g>`, A = [car, pad, car, pad, car, pad], K = ['#c94f3d', '#8fc3d8', '#3d7f8c', '#f0c26a', '#5b5f8d', '#9bcaa0'], G = ['#f3d9c9', '#dbe9ee', '#d5e6e6', '#f6ead0', '#dcdcec', '#dcecdc'];
-  let a = '', b = ''; for (let i = 0; i < 6; i++) { const x = 22 + (i % 3) * 206, y = 20 + (i > 2 ? 210 : 0); a += `<rect x="${x}" y="${y}" width="192" height="194" rx="14" fill="#fff"/><rect x="${x}" y="${y}" width="192" height="132" rx="14" fill="${G[i]}"/>${A[i](x + 16, y + 28, 1.66, K[i])}<rect x="${x + 14}" y="${y + 148}" width="106" height="11" rx="5" fill="#27332f"/><rect x="${x + 14}" y="${y + 169}" width="62" height="11" rx="5" fill="#e2783f"/>`; }
-  for (let i = 0; i < 9; i++) { const y = 16 + i * 47; b += `<rect x="18" y="${y}" width="34" height="34" fill="${G[i % 6]}"/>${A[i % 6](19, y + 8, .33, K[i % 6])}` + [0, 1, 2].map(k => `<rect x="64" y="${y + 1 + k * 13}" width="${[520, 556, 410][k] - (i * 37 + k * 53) % 90}" height="7" rx="3" fill="${k ? '#a9aba4' : '#55605b'}"/>`).join(''); }
-  document.querySelector('.after').innerHTML = `<svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice">${a}</svg>`; document.querySelector('.before').innerHTML = `<svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice">${b}</svg>`;
-  const r = document.querySelector('.ba input'); r.dir = 'ltr'; r.oninput = () => $('ba').style.setProperty('--x', r.value + '%');
+  const S = [
+    { u: 'omar.h', t: '03:14', p: [80, 91, 84], w: ['Usually signs in between 07:30 and 16:00', 'First time on this computer', 'Six wrong passwords just before'], k: 'T1078 Valid Accounts' },
+    { u: 'sara.m', t: '11:52', p: [90, 78, 61], w: ['38 wrong passwords, then the right one', 'All of them within four minutes'], k: 'T1110 Brute Force' },
+    { u: 'khalid.a', t: '22:40', p: [60, 88, 79], w: ['Opened 14 servers he had never used', 'Late evening, after a normal day'], k: 'T1021 Remote Services' },
+    { u: 'noura.s', t: '09:05', p: [40, 35, 22], w: ['New laptop, but her usual hours', 'One odd sign is not enough for an alert'], k: '' },
+    { u: 'fahad.q', t: '08:12', p: [0, 8, 5], w: ['Same laptop, same hour, same servers as every day'], k: '' }];
+  let at = 0; const done = {}, sum = s => Math.round(s.p[0] * .4 + s.p[1] * .4 + s.p[2] * .2), rq = $('rq'), rd = $('rd');
+  rq.innerHTML = S.map((s, i) => `<li><button type="button" class="${sum(s) >= 70 ? 'hot' : ''}"><b>${s.u}</b><span>${s.t}</span><em>${sum(s)}</em></button></li>`).join('');
+  const show = () => {
+    const s = S[at], n = sum(s), hot = n >= 70;
+    all('button', rq).forEach((b, i) => { b.setAttribute('aria-pressed', i === at); b.classList.toggle('done', !!done[i]); });
+    rd.innerHTML = `<p class="rs ${hot ? 'hot' : ''}"><b>${n}</b><span>${hot ? 'Does not fit' : 'Fits the pattern'}</span></p><div class="rb"><i style="width:${n}%" class="${hot ? 'hot' : ''}"></i><u></u></div><dl>${['Rules', 'Isolation forest', 'Outlier factor'].map((x, i) => `<div><dt>${x}</dt><dd>${s.p[i]}</dd></div>`).join('')}</dl><ul>${s.w.map(x => `<li>${x}</li>`).join('')}</ul>${s.k ? `<p class="rk">ATT&amp;CK ${s.k}</p>` : ''}${hot ? done[at] ? `<p class="rn">${done[at]} <button type="button" data-x="">Undo</button></p>` : '<p class="ra"><button type="button" data-x="Waiting for the employee to answer.">Ask the employee</button><button type="button" data-x="Closed as a false alarm.">False alarm</button></p>' : '<p class="rn">No alert was raised.</p>'}`;
+  };
+  rq.onclick = e => { const b = e.target.closest('button'); if (b) { at = all('button', rq).indexOf(b); show(); } };
+  rd.onclick = e => { const b = e.target.closest('button'); if (b) { done[at] = b.dataset.x; show(); } }; show();
 }
 
-/* Mawhiba: the 2016 table sits on a normal curve around 500 */
-const TAB = [[787, .25], [760, .5], [733, 1], [705, 2], [688, 3], [675, 4], [665, 5]]; let sc = 720;
-const X = v => (v - 200) / 680 * 1000, Yc = v => 300 - 230 * Math.exp(-((v - 500) ** 2) / 20000);
-const curve = () => {
-  const small = innerWidth < 700, pts = (a, b) => { let d = ''; for (let v = a; v <= b; v += 4) d += `L${X(v).toFixed(1)} ${Yc(v).toFixed(1)}`; return d.slice(1); }, x = X(sc), y = Yc(sc), row = TAB.find(r => sc >= r[0]), me = Math.abs(sc - 720) < 4, f = small ? 34 : 19;
-  $('curve').innerHTML = `<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#a9c0c9" stop-opacity=".1"/><stop offset=".6" stop-color="#a9c0c9" stop-opacity=".22"/><stop offset="1" stop-color="#ffb27a" stop-opacity=".5"/></linearGradient></defs><path d="M${pts(200, 880)}L1000 300L0 300Z" fill="url(#cg)"/><path d="M${pts(200, 880)}" fill="none" stroke="#cfdcdf" stroke-width="2.5"/><path d="M${pts(sc, 880)}L1000 300L${x} 300Z" fill="#ffb27a" opacity=".85"/><path d="M0 300H1000" stroke="rgba(245,240,232,.35)" stroke-width="1.5"/><path d="M${X(500)} 300V${Yc(500)}" stroke="rgba(245,240,232,.45)" stroke-dasharray="3 7" stroke-width="2"/><text x="${X(500)}" y="${small ? 344 : 330}" text-anchor="middle" font-size="${f}">${L('Average, 500', 'المتوسط 500')}</text><path d="M${x} 300V${y - 58}" stroke="#ffb27a" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${small ? 34 : 24}" fill="#ffb27a" opacity=".22"/><circle cx="${x}" cy="${y}" r="${small ? 18 : 12}" fill="#ffb27a"/><text class="v" x="${clamp(x, 80, 920)}" y="${y - (small ? 118 : 100)}" text-anchor="middle">${sc}</text><text class="p" x="${clamp(x, small ? 190 : 120, small ? 810 : 880)}" y="${y - (small ? 74 : 70)}" text-anchor="middle" font-size="${small ? 36 : 21}">${(me ? L('My score, ', 'درجتي، ') : '') + (row ? L('top ' + row[1] + '%', 'أعلى ' + row[1] + '%') : sc >= 500 ? L('above average', 'فوق المتوسط') : L('below average', 'تحت المتوسط'))}</text>`;
-  $('curve').setAttribute('aria-valuenow', sc); $('curve').setAttribute('aria-label', L('Score', 'الدرجة'));
-};
-const setSc = v => { sc = clamp(Math.round(v), 200, 880); if (Math.abs(sc - 720) < 7) sc = 720; curve(); };
-drag($('curve'), e => setSc(200 + spot($('curve'), e).x / 1000 * 680)); $('curve').onkeydown = e => { const d = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[e.key]; if (d) { e.preventDefault(); setSc(sc + d); } }; draw.push(curve); addEventListener('resize', curve);
+/* Movie recommender: the exact text recommender.py prints on MovieLens 100K */
+{
+  const M = [
+    ['Star Wars', 'Star Wars (1977)', [['Return of the Jedi (1983)', .8845], ['Raiders of the Lost Ark (1981)', .7649], ['Empire Strikes Back, The (1980)', .7498], ['Toy Story (1995)', .7346], ['Godfather, The (1972)', .6973]]],
+    ['Lion King', 'Lion King, The (1994)', [['Aladdin (1992)', .7532], ['Beauty and the Beast (1991)', .6879], ['Forrest Gump (1994)', .6816], ['Jurassic Park (1993)', .6619], ['E.T. the Extra-Terrestrial (1982)', .6468]]],
+    ['Titanic', 'Titanic (1997)', [['Good Will Hunting (1997)', .5912], ['Contact (1997)', .553], ['Apt Pupil (1998)', .5484], ['Tomorrow Never Dies (1997)', .5345], ['Air Force One (1997)', .5304]]],
+    ['Pulp Fiction', 'Pulp Fiction (1994)', [['Silence of the Lambs, The (1991)', .7492], ['Raiders of the Lost Ark (1981)', .7375], ['Fugitive, The (1993)', .7037], ['Usual Suspects, The (1995)', .6951], ['Back to the Future (1985)', .695]]],
+    ['Jurassic Park', 'Jurassic Park (1993)', [['Top Gun (1986)', .7341], ['Speed (1994)', .7214], ['Raiders of the Lost Ark (1981)', .7157], ['Empire Strikes Back, The (1980)', .7144], ['Indiana Jones and the Last Crusade (1989)', .7046]]]];
+  const EV = [['Global average', '1.1239', '0.9420'], ['Movie average', '1.0216', '0.8151'], ['Item-based KNN (k=30)', '0.9107', '0.7137']], out = $('tout'), tk = $('tk'); let run = 0;
+  tk.innerHTML = M.map(m => `<button type="button">${m[0]}</button>`).join('') + '<button type="button">evaluate</button>';
+  const go = (i, slow) => {
+    const id = ++run, m = M[i], cmd = m ? `python recommender.py recommend "${m[0]}" -n 5` : 'python recommender.py evaluate';
+    all('button', tk).forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    const w = m ? Math.max(...m[2].map(r => r[0].length)) : 21, L2 = m ? [`<b>Because you liked ${m[1]}:</b>`, `<s>${'title'.padStart(w)}  similarity</s>`, ...m[2].map(r => `<i style="--v:${r[1]}">${r[0].padStart(w)}  <em>${r[1].toFixed(4).padStart(10)}</em></i>`)] : [`<s>${''.padEnd(w)}    RMSE     MAE</s>`, ...EV.map(r => `<i style="--v:0">${r[0].padEnd(w)}  <em>${r[1]}  ${r[2]}</em></i>`)];
+    const put = (c, n) => out.innerHTML = `<span class="ps">$</span> ${c}${n < 0 ? '<u></u>' : ''}\n${L2.slice(0, Math.max(n, 0)).join('\n')}`;
+    if (!slow || calm) return put(cmd, 9);
+    let c = 22; const tick = () => { if (id !== run) return; c += 2; if (c < cmd.length) { put(cmd.slice(0, c), -1); setTimeout(tick, 18); } else { let n = 0; const line = () => { if (id !== run) return; put(cmd, n); if (n++ < L2.length) setTimeout(line, 60); }; line(); } }; tick();
+  };
+  tk.onclick = e => { const b = e.target.closest('button'); if (b) go(all('button', tk).indexOf(b), true); }; go(0);
+}
 
-/* Training: where is the fault? */
-const WARD = [['Fair guess, but the printer was working. Try again.', 'تخمين منطقي، بس الطابعة كانت شغالة. جرّب ثاني.'], ['<b>Right.</b> I traced the failure to the network and got the lab printing again.', '<b>صح.</b> تتبعت العطل إلى الشبكة، ورجّعت الطباعة للمختبر.'], ['The software was fine. Try again.', 'البرنامج كان سليم. جرّب ثاني.']]; let tried = [];
-const chain = () => { all('#chain button').forEach((b, i) => b.className = tried.includes(i) ? i === 1 ? 'yes' : 'no' : ''); $('cans').innerHTML = tried.length ? L(...WARD[tried.at(-1)]) : ''; };
-all('#chain button').forEach((b, i) => b.onclick = () => { if (tried.includes(1)) tried = []; tried.push(i); chain(); }); draw.push(chain);
+/* Mstaml: the prototype's own screens */
+{
+  const im = all('#mst img'), bt = all('#mst button'), go = i => { im.forEach((m, j) => m.classList.toggle('on', i === j)); bt.forEach((b, j) => b.setAttribute('aria-pressed', i === j)); };
+  bt.forEach((b, i) => b.onclick = () => go(i)); go(0);
+}
+
+/* Mawhiba: my score on the 2016 curve, average 500 */
+const curve = () => {
+  const X = v => (v - 220) / 600 * 400, Y = v => 150 - 118 * Math.exp(-((v - 500) ** 2) / 20000), P = (a, b) => { let d = ''; for (let v = a; v <= b; v += 5) d += `L${X(v).toFixed(1)} ${Y(v).toFixed(1)}`; return d.slice(1); };
+  $('curve').innerHTML = `<path d="M${P(220, 820)}L400 150L0 150Z" fill="rgba(169,192,201,.16)"/><path d="M${X(705)} 150L${P(705, 820)}L400 150Z" fill="#ffb27a"/><path d="M0 150H400" stroke="rgba(245,240,232,.35)"/><path d="M${X(720)} ${Y(720) - 4}V84" stroke="#ffb27a" stroke-width="1.5"/><text class="v" x="${X(720)}" y="74" text-anchor="middle">720</text><text x="${X(500)}" y="174" text-anchor="middle">${L('Average, 500', 'المتوسط 500')}</text><text class="p" x="${X(738)}" y="174" text-anchor="middle">${L('Top 2%', 'أعلى 2%')}</text>`;
+  $('curve').setAttribute('aria-label', L('My score, 720, is in the top 2%. The average is 500.', 'درجتي 720 من أعلى 2%، والمتوسط 500.'));
+};
+draw.push(curve);
+
+/* The hospital wakes up when you reach it */
+{ const s = document.querySelector('.site'); new IntersectionObserver((e, o) => e.forEach(x => { s.classList.toggle('live', x.isIntersecting); }), { threshold: .15 }).observe(s); }
 
 /* Certificates, each with its own engraved rosette */
 const CERTS = [
