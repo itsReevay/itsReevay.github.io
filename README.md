@@ -10,8 +10,7 @@ Plain HTML, CSS and JavaScript, with no build step.
 - `sky.js`: the mountains, fog and sky, drawn live with WebGL
 - `site.js`: the project demos and the certificates
 - `certs/`: pictures of the certificates
-- `shots/`: real screens from the Mstaml prototype
-- `fonts/`: Grenze, Familjen Grotesk, Space Grotesk, IBM Plex and JetBrains Mono (SIL Open Font License)
+- `fonts/`: Grenze, Familjen Grotesk, Space Grotesk and JetBrains Mono (SIL Open Font License)
 
 Arabic is set in Thmanyah's typeface (https://font.thmanyah.com), loaded from jsDelivr. The font files are not part of this repository.
 

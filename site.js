@@ -7,10 +7,13 @@ all('[data-ar]').forEach(e => e.dataset.en = e.innerHTML);
 /* The light: the sun follows the slider at the top, night waits at the end of the page. */
 const hour = $('hour'), hero = document.querySelector('.hero'), last = $('contact'), bar = $('bar'), rooms = all('[data-bg]'), links = all('nav a');
 let mine = 23.5;
+let scene = '';
+const veil = document.querySelector('.contact .veil'), dusk = document.querySelector('.hero .veil');
 const light = () => {
-  const y = scrollY, h = innerHeight, end = last.getBoundingClientRect().top < h * 1.05, up = y < h * 1.05;
-  sky.on = up || end; sky.to = end ? 1 : mine / 100; if (end && sky.hour < .9) sky.hour = .92; if (!end && sky.hour > .9 && mine < 85) sky.hour = mine / 100;
-  sky.lift = end ? clamp(-last.getBoundingClientRect().top / h, -1, 0) * -.15 : y / h * .5;
+  /* The scene is on only near the top and the end. It is set before it comes into view, then night falls with the scroll. */
+  const y = scrollY, h = innerHeight, from = last.getBoundingClientRect().top / h, now = from < 1.5 ? 'end' : y < h * 1.05 ? 'top' : '', p = clamp(1 - from, 0, 1);
+  sky.on = !!now; if (now && now !== scene) sky.snap = true; scene = now;
+  sky.to = now === 'end' ? .84 + .16 * p : mine / 100; sky.lift = now === 'end' ? (1 - p) * .15 : y / h * .5; veil.style.transform = `scaleY(${1 - .68 * p})`; dusk.style.opacity = clamp(y / h * 2.2, 0, 1);
   bar.classList.toggle('solid', y > h * .75 && last.getBoundingClientRect().top > 70);
   let bg = '#10211f'; rooms.forEach(s => { if (s.getBoundingClientRect().top < h * .55) bg = s.dataset.bg; }); document.documentElement.style.setProperty('--bg', bg);
   let at = null; links.forEach(a => { const s = document.querySelector(a.hash); if (s.getBoundingClientRect().top < h * .45) at = a; }); links.forEach(a => a.classList.toggle('at', a === at));
@@ -64,12 +67,6 @@ addEventListener('pointermove', e => { sky.x = e.clientX / innerWidth; sky.y = 1
     let c = 22; const tick = () => { if (id !== run) return; c += 2; if (c < cmd.length) { put(cmd.slice(0, c), -1); setTimeout(tick, 18); } else { let n = 0; const line = () => { if (id !== run) return; put(cmd, n); if (n++ < L2.length) setTimeout(line, 60); }; line(); } }; tick();
   };
   tk.onclick = e => { const b = e.target.closest('button'); if (b) go(all('button', tk).indexOf(b), true); }; go(0);
-}
-
-/* Mstaml: the prototype's own screens */
-{
-  const im = all('#mst img'), bt = all('#mst button'), go = i => { im.forEach((m, j) => m.classList.toggle('on', i === j)); bt.forEach((b, j) => b.setAttribute('aria-pressed', i === j)); };
-  bt.forEach((b, i) => b.onclick = () => go(i)); go(0);
 }
 
 /* Mawhiba: my score on the 2016 curve, average 500 */
